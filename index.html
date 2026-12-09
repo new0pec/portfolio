@@ -47,12 +47,14 @@ a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-of
 .shot .txt{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
 .shot img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:left top;border-radius:16px;box-shadow:0 8px 24px -8px rgba(10,10,10,.35);background:rgba(255,255,255,.4)}
 .shot .name{font-size:48px}.shot .desc{font-size:16px}
+.phones{display:flex;justify-content:center;align-items:stretch;gap:12px;min-height:0;height:100%}
+.phones img{width:auto;height:100%;aspect-ratio:600/1300;object-fit:cover;object-position:top;border-radius:16px;box-shadow:0 8px 24px -8px rgba(10,10,10,.4)}
 footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 @media (max-width:1100px){.hero h1{font-size:60px}.big .name{font-size:48px}}
 @media (max-width:860px){
  .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .bento>.tile{grid-column:auto;grid-row:auto;min-height:240px}
- .shot{grid-template-columns:minmax(0,1fr)}.shot img{height:auto;aspect-ratio:16/10}
+ .shot{grid-template-columns:minmax(0,1fr)}.phones{height:340px}.phones img{height:100%;width:auto;aspect-ratio:600/1300}.shot img{height:auto;aspect-ratio:16/10}
  .hero h1{font-size:clamp(36px,11.5vw,52px)}.stat .num{font-size:96px}
 }
 @media (prefers-reduced-motion:reduce){.tile{transition:none}a.tile:hover{transform:none}}
@@ -87,9 +89,20 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 </div>
 <img src="shots/nuvifit.webp" alt="nuvifit app screenshot" width="1280" height="800" loading="lazy" onerror="this.remove()">
 </a>
+<a class="tile big w2 shot" href="https://lumiobots.com" style="background:#7FD1C1;color:#0A0A0A">
+<div class="txt">
+<div class="top"><span><span>02 · </span><span data-i18n="catSocial">Social media</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="body">
+<h2 class="name">Lumio</h2>
+<p class="desc" data-i18n="lumio">Do the accounts feature bots or real people interacting? Find out here!</p>
+<span class="stack">Web app</span>
+</div>
+</div>
+<img src="shots/lumio.webp" alt="Lumio home page" width="1280" height="800" loading="lazy" onerror="this.remove()">
+</a>
 <a class="tile big w2 shot" href="https://evoid-v2.vercel.app/login" style="background:#6C3BFF;color:#FFFFFF">
 <div class="txt">
-<div class="top"><span><span>02 · </span><span data-i18n="catSport">Sports</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="top"><span><span>03 · </span><span data-i18n="catSport">Sports</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
 <div class="body">
 <h2 class="name">EvoID</h2>
 <p class="desc" data-i18n="evoid">App for tracking player progress—covering sprinting, shooting, passing, and jumping—using specialized equipment.</p>
@@ -100,25 +113,14 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 </a>
 <a class="tile big w2 shot" href="https://saldo-dashboard.vercel.app/" style="background:#FF5A1F;color:#0A0A0A">
 <div class="txt">
-<div class="top"><span><span>03 · </span><span data-i18n="catFin">Finance</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="top"><span><span>04 · </span><span data-i18n="catFin">Finance</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
 <div class="body">
 <h2 class="name">Saldo</h2>
 <p class="desc" data-i18n="saldo">Personal finance for iPhone: end-of-month forecast, bills and savings goals.</p>
 <span class="stack">JavaScript · PWA</span>
 </div>
 </div>
-<img src="shots/saldo.webp" alt="Saldo welcome screen" width="1280" height="800" loading="lazy" onerror="this.remove()">
-</a>
-<a class="tile big w2 shot" href="https://lumiobots.com" style="background:#7FD1C1;color:#0A0A0A">
-<div class="txt">
-<div class="top"><span><span>04 · </span><span data-i18n="catSocial">Social media</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">Lumio</h2>
-<p class="desc" data-i18n="lumio">Bot or person? Checks whether an influencer's followers are real, with a 0 to 100 score and the signals explained.</p>
-<span class="stack">Web app</span>
-</div>
-</div>
-<img src="shots/lumio.webp" alt="Lumio home page" width="1280" height="800" loading="lazy" onerror="this.remove()">
+<div class="phones"><img src="shots/saldo1.webp" alt="Saldo home screen with balance and accounts" width="600" height="1300" loading="lazy"><img src="shots/saldo2.webp" alt="Saldo accounts screen" width="600" height="1300" loading="lazy"></div>
 </a>
 <div class="tile stat" style="background:#FFFFFF;color:#0A0A0A">
 <span class="top" data-i18n="stat">Shipped this year</span>
@@ -143,7 +145,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
       navContact: 'Contacto', kicker: 'Portefólio 2026',
       bio: 'Crio apps e websites, e sou um solucionador de problemas.',
       catFit: 'Fitness', catSport: 'Desporto', catFin: 'Finanças', catSocial: 'Redes sociais',
-      lumio: 'Bot ou pessoa? Avalia se os seguidores de um influenciador são reais, com uma pontuação de 0 a 100 e os sinais explicados.',
+      lumio: 'As contas têm bots ou pessoas reais a interagir? Descobre aqui!',
       more: 'Mais', moreLine: 'Todo o meu código no GitHub',
       nuvifit: 'Planos de treino, receitas, contador de calorias, lista de compras, histórico e acompanhamento do progresso, Yoga e Pilates.',
       evoid: 'App para acompanhar a evolução dos jogadores (sprint, remate, passe e salto) com equipamento especializado.',
