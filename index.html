@@ -29,7 +29,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px}
 .tile{border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-decoration:none;overflow:hidden;box-shadow:0 1px 2px rgba(10,10,10,.06),0 14px 32px -10px rgba(10,10,10,.28);transition:transform .15s ease,box-shadow .15s ease}
 a.tile:hover,a.tile:focus-visible{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 2px 4px rgba(10,10,10,.08),0 24px 44px -12px rgba(10,10,10,.36)}
 a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.w2{grid-column:span 2}.w4{grid-column:1/-1}.h2{grid-row:span 2}
+.w2{grid-column:span 2}.w4{grid-column:1/-1}.w3{grid-column:span 3}.h2{grid-row:span 2}
 .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .body{display:flex;flex-direction:column;gap:8px}
 .name{margin:0;font-family:Unbounded,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.04em}
@@ -152,11 +152,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <span class="top" data-i18n="stat">Shipped this year</span>
 <span class="num">04</span>
 </div>
-<a class="tile" href="https://github.com/new0pec" style="background:#FF7AC6;color:#0A0A0A">
-<div class="top"><span data-i18n="more">More</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<h2 class="name" style="font-size:30px" data-i18n="moreLine">All my code on GitHub</h2>
-</a>
-<a id="contact" class="tile cta w2" href="mailto:swaylaportugal@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
+<a id="contact" class="tile cta w3" href="mailto:swaylaportugal@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
 <span class="top" style="color:var(--accent)" data-i18n="sayHi">Say hi</span>
 <span class="line" data-i18n="cta">Let's build the next one.</span>
 <span class="mail">swaylaportugal@gmail.com</span>
