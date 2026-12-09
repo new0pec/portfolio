@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armando · Portfolio</title>
+<meta name="description" content="Armando designs and builds web apps: Saldo, nuvifit and EvoID.">
+<meta name="theme-color" content="#E9E6DF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#E9E6DF;--ink:#0A0A0A;--accent:#C8FF2E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 24px 64px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:8px 4px 24px;font-weight:700}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;text-decoration:none}
+nav{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none}
+.pill.dark{background:var(--ink);color:#fff}.pill.light{background:#fff;color:var(--ink)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;gap:16px}
+.tile{border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-decoration:none;overflow:hidden;transition:transform .15s ease}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-4px) rotate(-.6deg)}
+a.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.name{margin:0;font-family:Unbounded,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.04em}
+.desc{margin:0;line-height:1.4;font-weight:500}
+.stack{font-size:12px;font-weight:600;opacity:.85}
+.hero{background:var(--ink);color:#fff;padding:36px;gap:24px}
+.hero .kicker{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.hero h1{margin:0;font-family:Unbounded,sans-serif;font-weight:800;font-size:84px;line-height:.92;letter-spacing:-.05em}
+.hero p{margin:0;font-size:20px;line-height:1.45;color:#D4D4D4;max-width:460px}
+.big .name{font-size:64px}.big .desc{font-size:18px}
+.small .name{font-size:38px}.small .desc{font-size:15px}
+.stat .num{font-family:Unbounded,sans-serif;font-weight:800;font-size:120px;line-height:.8;letter-spacing:-.06em}
+.cta .line{font-family:Unbounded,sans-serif;font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.03em}
+footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
+@media (max-width:1100px){.hero h1{font-size:64px}.big .name{font-size:52px}}
+@media (max-width:860px){
+ .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+ .bento>.tile{grid-column:auto;grid-row:auto;min-height:240px}
+ .hero h1{font-size:52px}.stat .num{font-size:96px}
+}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}a.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="/">armando</a>
+<nav><a class="pill dark" href="https://github.com/new0pec">GitHub</a><a class="pill light" href="#contact">Contact</a></nav>
+</header>
+<main class="bento">
+<section class="tile hero w2 h2">
+<span class="kicker">Portfolio 2026</span>
+<div style="display:flex;flex-direction:column;gap:20px">
+<h1>Hi, I'm Armando.</h1>
+<p>I design and build web apps you can install on your phone: for money, for training, and for signing in without passwords.</p>
+</div>
+</section>
+<a class="tile big w2" href="https://new0pec.github.io/saldo-dashboard/" style="background:#FF5A1F;color:#0A0A0A">
+<div class="top"><span>01 · Finance</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 class="name">Saldo</h2>
+<p class="desc">Personal finance for iPhone. Forecasts the end of the month and keeps bills, savings goals and accounts in one place.</p>
+<span class="stack">JavaScript · PWA</span>
+</div>
+</a>
+<a class="tile small" href="https://brisa-fit.vercel.app" style="background:#C8FF2E;color:#0A0A0A">
+<div class="top"><span>02 · Fitness</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 class="name">nuvifit</h2>
+<p class="desc">Workout plans, recipes, and calorie, water and progress tracking.</p>
+<span class="stack">JavaScript · Supabase</span>
+</div>
+</a>
+<a class="tile small" href="https://evoid-v2.vercel.app" style="background:#6C3BFF;color:#FFFFFF">
+<div class="top"><span>03 · Auth</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 class="name">EvoID</h2>
+<p class="desc">Sign in without passwords: type your email, get a one-time code.</p>
+<span class="stack">TypeScript · Vercel</span>
+</div>
+</a>
+<div class="tile stat" style="background:#FFFFFF;color:#0A0A0A">
+<span class="top">Shipped this year</span>
+<span class="num">03</span>
+</div>
+<a id="contact" class="tile cta w2" href="https://github.com/new0pec" style="background:#0A0A0A;color:#FFFFFF">
+<span class="top" style="color:var(--accent)">Say hi</span>
+<span class="line">Let's build the next one.</span>
+<span style="font-size:14px;color:#D4D4D4">Find me on GitHub: github.com/new0pec</span>
+</a>
+<a class="tile" href="https://github.com/new0pec" style="background:#FF7AC6;color:#0A0A0A">
+<div class="top"><span>More</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<h2 class="name" style="font-size:34px">All my code on GitHub</h2>
+</a>
+</main>
+<footer>© 2026 Armando</footer>
+</div>
+</body>
+</html>
