@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armando · Portfolio</title>
-<meta name="description" content="Armando designs and builds web apps: Saldo, nuvifit and EvoID.">
+<title>Armando Sampaio · Portfolio</title>
+<meta name="description" content="Armando Sampaio builds apps and websites: nuvifit, EvoID and Saldo.">
 <meta name="theme-color" content="#E9E6DF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,28 +18,33 @@ a{color:inherit}
 .wrap{max-width:1320px;margin:0 auto;padding:24px 24px 64px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:8px 4px 24px;font-weight:700}
 .logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;text-decoration:none}
-nav{display:flex;gap:8px}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;border:0;font:inherit;cursor:pointer}
 .pill.dark{background:var(--ink);color:#fff}.pill.light{background:#fff;color:var(--ink)}
+.pill.lang{background:var(--accent);color:var(--ink)}
+.lang .on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lang .off{opacity:.55}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;gap:16px}
 .tile{border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-decoration:none;overflow:hidden;transition:transform .15s ease}
 a.tile:hover,a.tile:focus-visible{transform:translateY(-4px) rotate(-.6deg)}
-a.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .w2{grid-column:span 2}.h2{grid-row:span 2}
 .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.body{display:flex;flex-direction:column;gap:8px}
 .name{margin:0;font-family:Unbounded,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.04em}
 .desc{margin:0;line-height:1.4;font-weight:500}
 .stack{font-size:12px;font-weight:600;opacity:.85}
 .hero{background:var(--ink);color:#fff;padding:36px;gap:24px}
 .hero .kicker{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
-.hero h1{margin:0;font-family:Unbounded,sans-serif;font-weight:800;font-size:84px;line-height:.92;letter-spacing:-.05em}
-.hero p{margin:0;font-size:20px;line-height:1.45;color:#D4D4D4;max-width:460px}
-.big .name{font-size:64px}.big .desc{font-size:18px}
+.hero h1{margin:0;font-family:Unbounded,sans-serif;font-weight:800;font-size:80px;line-height:.92;letter-spacing:-.05em}
+.hero p{margin:0;font-size:22px;line-height:1.45;color:#D4D4D4;max-width:480px}
+.big .name{font-size:60px}.big .desc{font-size:18px}
 .small .name{font-size:38px}.small .desc{font-size:15px}
 .stat .num{font-family:Unbounded,sans-serif;font-weight:800;font-size:120px;line-height:.8;letter-spacing:-.06em}
 .cta .line{font-family:Unbounded,sans-serif;font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.03em}
+.cta .mail{font-size:16px;color:#D4D4D4;overflow-wrap:anywhere}
 footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
-@media (max-width:1100px){.hero h1{font-size:64px}.big .name{font-size:52px}}
+@media (max-width:1100px){.hero h1{font-size:60px}.big .name{font-size:48px}}
 @media (max-width:860px){
  .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .bento>.tile{grid-column:auto;grid-row:auto;min-height:240px}
@@ -52,55 +57,99 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <div class="wrap">
 <header>
 <a class="logo" href="/">armando</a>
-<nav><a class="pill dark" href="https://github.com/new0pec">GitHub</a><a class="pill light" href="#contact">Contact</a></nav>
+<nav>
+<button id="lang" class="pill lang" type="button" aria-label="Mudar para português"><span data-l="en">EN</span><span aria-hidden="true">/</span><span data-l="pt">PT</span></button>
+<a class="pill dark" href="https://github.com/new0pec">GitHub</a>
+<a class="pill light" href="#contact" data-i18n="navContact">Contact</a>
+</nav>
 </header>
 <main class="bento">
 <section class="tile hero w2 h2">
-<span class="kicker">Portfolio 2026</span>
+<span class="kicker" data-i18n="kicker">Portfolio 2026</span>
 <div style="display:flex;flex-direction:column;gap:20px">
-<h1>Hi, I'm Armando.</h1>
-<p>I design and build web apps you can install on your phone: for money, for training, and for signing in without passwords.</p>
+<h1>Armando Sampaio</h1>
+<p data-i18n="bio">I build apps and websites, and I am a problem solver.</p>
 </div>
 </section>
-<a class="tile big w2" href="https://new0pec.github.io/saldo-dashboard/" style="background:#FF5A1F;color:#0A0A0A">
-<div class="top"><span>01 · Finance</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div style="display:flex;flex-direction:column;gap:8px">
-<h2 class="name">Saldo</h2>
-<p class="desc">Personal finance for iPhone. Forecasts the end of the month and keeps bills, savings goals and accounts in one place.</p>
-<span class="stack">JavaScript · PWA</span>
-</div>
-</a>
-<a class="tile small" href="https://brisa-fit.vercel.app" style="background:#C8FF2E;color:#0A0A0A">
-<div class="top"><span>02 · Fitness</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div style="display:flex;flex-direction:column;gap:8px">
+<a class="tile big w2" href="https://brisa-fit.vercel.app" style="background:#C8FF2E;color:#0A0A0A">
+<div class="top"><span><span>01 · </span><span data-i18n="catFit">Fitness</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="body">
 <h2 class="name">nuvifit</h2>
-<p class="desc">Workout plans, recipes, and calorie, water and progress tracking.</p>
-<span class="stack">JavaScript · Supabase</span>
+<p class="desc" data-i18n="nuvifit">Workout plans, recipes, calorie counter, shopping list, history and progress tracking, Yoga and Pilates.</p>
+<span class="stack">JavaScript · Supabase · PWA</span>
 </div>
 </a>
-<a class="tile small" href="https://evoid-v2.vercel.app" style="background:#6C3BFF;color:#FFFFFF">
-<div class="top"><span>03 · Auth</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div style="display:flex;flex-direction:column;gap:8px">
+<a class="tile big w2" href="https://evoid-v2.vercel.app" style="background:#6C3BFF;color:#FFFFFF">
+<div class="top"><span><span>02 · </span><span data-i18n="catSport">Sports</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="body">
 <h2 class="name">EvoID</h2>
-<p class="desc">Sign in without passwords: type your email, get a one-time code.</p>
+<p class="desc" data-i18n="evoid">App for tracking player progress—covering sprinting, shooting, passing, and jumping—using specialized equipment.</p>
 <span class="stack">TypeScript · Vercel</span>
 </div>
 </a>
+<a class="tile small" href="https://new0pec.github.io/saldo-dashboard/" style="background:#FF5A1F;color:#0A0A0A">
+<div class="top"><span><span>03 · </span><span data-i18n="catFin">Finance</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="body">
+<h2 class="name">Saldo</h2>
+<p class="desc" data-i18n="saldo">Personal finance for iPhone: end-of-month forecast, bills and savings goals.</p>
+<span class="stack">JavaScript · PWA</span>
+</div>
+</a>
 <div class="tile stat" style="background:#FFFFFF;color:#0A0A0A">
-<span class="top">Shipped this year</span>
+<span class="top" data-i18n="stat">Shipped this year</span>
 <span class="num">03</span>
 </div>
-<a id="contact" class="tile cta w2" href="https://github.com/new0pec" style="background:#0A0A0A;color:#FFFFFF">
-<span class="top" style="color:var(--accent)">Say hi</span>
-<span class="line">Let's build the next one.</span>
-<span style="font-size:14px;color:#D4D4D4">Find me on GitHub: github.com/new0pec</span>
-</a>
-<a class="tile" href="https://github.com/new0pec" style="background:#FF7AC6;color:#0A0A0A">
-<div class="top"><span>More</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<h2 class="name" style="font-size:34px">All my code on GitHub</h2>
+<a id="contact" class="tile cta w2" href="mailto:armandojsampaio@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
+<span class="top" style="color:var(--accent)" data-i18n="sayHi">Say hi</span>
+<span class="line" data-i18n="cta">Let's build the next one.</span>
+<span class="mail">armandojsampaio@gmail.com</span>
 </a>
 </main>
-<footer>© 2026 Armando</footer>
+<footer>© 2026 Armando Sampaio</footer>
 </div>
+<script>
+(function(){
+  var T = {
+    pt: {
+      navContact: 'Contacto', kicker: 'Portefólio 2026',
+      bio: 'Crio apps e websites, e sou um solucionador de problemas.',
+      catFit: 'Fitness', catSport: 'Desporto', catFin: 'Finanças',
+      nuvifit: 'Planos de treino, receitas, contador de calorias, lista de compras, histórico e acompanhamento do progresso, Yoga e Pilates.',
+      evoid: 'App para acompanhar a evolução dos jogadores (sprint, remate, passe e salto) com equipamento especializado.',
+      saldo: 'Finanças pessoais para iPhone: previsão do fim do mês, despesas fixas e objetivos de poupança.',
+      stat: 'Lançadas este ano', sayHi: 'Diz olá', cta: 'Vamos criar o próximo.',
+      title: 'Armando Sampaio · Portefólio',
+      desc: 'Armando Sampaio cria apps e websites: nuvifit, EvoID e Saldo.',
+      toggle: 'Switch to English'
+    },
+    en: { toggle: 'Mudar para português' }
+  };
+  var nodes = document.querySelectorAll('[data-i18n]');
+  nodes.forEach(function(n){ n.setAttribute('data-en', n.textContent); });
+  T.en.title = document.title;
+  var meta = document.querySelector('meta[name="description"]');
+  T.en.desc = meta.getAttribute('content');
+  var btn = document.getElementById('lang');
+  function apply(lang){
+    nodes.forEach(function(n){
+      var k = n.getAttribute('data-i18n');
+      n.textContent = lang === 'pt' ? T.pt[k] : n.getAttribute('data-en');
+    });
+    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
+    document.title = T[lang].title;
+    meta.setAttribute('content', T[lang].desc);
+    btn.setAttribute('aria-label', T[lang].toggle);
+    btn.querySelectorAll('[data-l]').forEach(function(s){
+      s.className = s.getAttribute('data-l') === lang ? 'on' : 'off';
+    });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var lang = saved || ((navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+  apply(lang);
+  btn.addEventListener('click', function(){ lang = lang === 'pt' ? 'en' : 'pt'; apply(lang); });
+})();
+</script>
 </body>
 </html>
