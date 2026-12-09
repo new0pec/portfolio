@@ -50,6 +50,7 @@ a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-of
 .phones{display:flex;justify-content:center;align-items:stretch;gap:12px;min-height:0;height:100%}
 .phones img{width:auto;height:100%;aspect-ratio:600/1300;object-fit:cover;object-position:top;border-radius:16px;box-shadow:0 8px 24px -8px rgba(10,10,10,.4)}
 .nuvi .txt{display:flex;flex-direction:column;gap:20px}.nuvi .name{font-size:48px}.nuvi .desc{font-size:16px;max-width:520px}
+.evo .lead{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4)}
 .strip{display:flex;gap:10px;align-items:flex-end;min-height:0}
 .strip .web{flex:2 1 0;align-self:stretch;height:auto;aspect-ratio:auto;object-position:left top}
 .strip img{flex:1 1 0;min-width:0;width:100%;height:auto;aspect-ratio:600/1301;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4);background:#fff}
@@ -59,7 +60,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
  .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .bento>.tile{grid-column:auto;grid-row:auto;min-height:240px}
  .shot{grid-template-columns:minmax(0,1fr)}.phones{height:auto}.shot .phones img{width:calc(50% - 6px);height:auto;aspect-ratio:600/1300}.shot img{height:auto;aspect-ratio:16/10}
- .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 12px;scrollbar-width:none}.strip img{flex:0 0 42%;scroll-snap-align:start}.strip .web{flex:0 0 85%}
+ .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 12px;scrollbar-width:none}.strip img{flex:0 0 42%;scroll-snap-align:start}.strip .web{flex:0 0 85%}.evo .lead{flex:none;height:auto;aspect-ratio:16/10}
  .hero h1{font-size:clamp(36px,11.5vw,52px)}.stat .num{font-size:96px}
 }
 @media (prefers-reduced-motion:reduce){.tile{transition:none}a.tile:hover{transform:none}}
@@ -116,7 +117,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <img src="shots/lumio3.webp" alt="Lumio: Resultado" width="600" height="1301" loading="lazy">
 </div>
 </a>
-<a class="tile big w2 shot" href="https://evoid-v2.vercel.app/login" style="background:#6C3BFF;color:#FFFFFF">
+<a class="tile big w2 h2 nuvi evo" href="https://evoid-v2.vercel.app/login" style="background:#6C3BFF;color:#FFFFFF">
 <div class="txt">
 <div class="top"><span><span>03 · </span><span data-i18n="catSport">Sports</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
 <div class="body">
@@ -125,7 +126,14 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <span class="stack">TypeScript · Vercel</span>
 </div>
 </div>
-<img src="shots/evoid.webp" alt="EvoID sign-in screen" width="1280" height="800" loading="lazy" onerror="this.remove()">
+<img class="lead" src="shots/evoid.webp" alt="EvoID dashboard" width="1280" height="1022" loading="lazy">
+<div class="strip">
+<img src="shots/evoid1.webp" alt="EvoID: Menu" width="600" height="1301" loading="lazy">
+<img src="shots/evoid2.webp" alt="EvoID: Jogadores" width="600" height="1301" loading="lazy">
+<img src="shots/evoid3.webp" alt="EvoID: Plantel em campo" width="600" height="1301" loading="lazy">
+<img src="shots/evoid4.webp" alt="EvoID: Aparência" width="600" height="1301" loading="lazy">
+<img src="shots/evoid5.webp" alt="EvoID: A tua conta" width="600" height="1301" loading="lazy">
+</div>
 </a>
 <a class="tile big w2 shot" href="https://saldo-dashboard.vercel.app/" style="background:#FF5A1F;color:#0A0A0A">
 <div class="txt">
@@ -146,7 +154,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <div class="top"><span data-i18n="more">More</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
 <h2 class="name" style="font-size:30px" data-i18n="moreLine">All my code on GitHub</h2>
 </a>
-<a id="contact" class="tile cta w4" href="mailto:armandojsampaio@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
+<a id="contact" class="tile cta w2" href="mailto:armandojsampaio@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
 <span class="top" style="color:var(--accent)" data-i18n="sayHi">Say hi</span>
 <span class="line" data-i18n="cta">Let's build the next one.</span>
 <span class="mail">armandojsampaio@gmail.com</span>
