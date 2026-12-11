@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIWABA CONSULTING · Portfolio</title>
-<meta name="description" content="KIWABA CONSULTING builds apps and websites: nuvifit, EvoID, Saldo and Lumio.">
+<meta name="description" content="KIWABA CONSULTING builds apps and websites: nuvifit, EvoID, Saldo, Lumio and Kimbombo.">
 <meta name="theme-color" content="#E9E6DF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -50,6 +50,7 @@ a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-of
 .shot .name{font-size:48px}.shot .desc{font-size:16px}
 .phones{display:flex;justify-content:center;align-items:stretch;gap:12px;min-height:0;height:100%}
 .phones img{width:auto;height:100%;aspect-ratio:600/1300;object-fit:cover;object-position:top;border-radius:16px;box-shadow:0 8px 24px -8px rgba(10,10,10,.4)}
+.kimbo .txt{container-type:inline-size}.shot.kimbo .name{font-size:min(48px,14cqi)}
 .nuvi .txt{display:flex;flex-direction:column;gap:20px}.nuvi .name{font-size:48px}.nuvi .desc{font-size:16px;max-width:520px}
 .evo .lead{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4)}
 .strip{display:flex;gap:10px;align-items:flex-end;min-height:0}
@@ -63,6 +64,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
  .bento>.tile{grid-column:auto;grid-row:auto;min-height:240px}
  .shot{grid-template-columns:minmax(0,1fr)}.phones{height:auto}.shot .phones img{width:calc(50% - 6px);height:auto;aspect-ratio:600/1300}.shot img{height:auto;aspect-ratio:16/10}
  .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:-16px -8px -24px;padding:16px 8px 44px;scroll-padding-inline:8px;scrollbar-width:none}.strip img{flex:0 0 42%;scroll-snap-align:start}.strip .web{flex:0 0 85%}.evo .lead{flex:none;height:auto;aspect-ratio:16/10}
+
  .stat .num{font-size:96px}
 }
 @media (prefers-reduced-motion:reduce){.tile{transition:none}a.tile:hover{transform:none}}
@@ -102,9 +104,20 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <img src="shots/nuvifit5.webp" alt="nuvifit: Perfil" width="600" height="1301" loading="lazy">
 </div>
 </a>
+<a class="tile big w2 shot kimbo" href="https://kimbombo.com" style="background:#FFC93C;color:#0A0A0A">
+<div class="txt">
+<div class="top"><span><span>02 · </span><span data-i18n="catAuto">Automotive</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="body">
+<h2 class="name">Kimbombo</h2>
+<p class="desc" data-i18n="kimbombo">Car parts marketplace for Angola: search by plate or OEM number, delivered by courier in under 60 minutes in Luanda.</p>
+<span class="stack">Next.js · Supabase</span>
+</div>
+</div>
+<div class="phones"><img src="shots/kimbombo1.jpg" alt="Kimbombo: parts search" width="600" height="1300" loading="lazy"><img src="shots/kimbombo2.jpg" alt="Kimbombo: delivery tracking" width="600" height="1300" loading="lazy"></div>
+</a>
 <a class="tile big w2 h2 nuvi" href="https://lumiobots.com" style="background:#7FD1C1;color:#0A0A0A">
 <div class="txt">
-<div class="top"><span><span>02 · </span><span data-i18n="catSocial">Social media</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="top"><span><span>03 · </span><span data-i18n="catSocial">Social media</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
 <div class="body">
 <h2 class="name">Lumio</h2>
 <p class="desc" data-i18n="lumio">Do the accounts feature bots or real people interacting? Find out here!</p>
@@ -118,9 +131,20 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <img src="shots/lumio3.webp" alt="Lumio: Resultado" width="600" height="1301" loading="lazy">
 </div>
 </a>
+<a class="tile big w2 shot" href="https://saldo-dashboard.vercel.app/" style="background:#FF5A1F;color:#0A0A0A">
+<div class="txt">
+<div class="top"><span><span>04 · </span><span data-i18n="catFin">Finance</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="body">
+<h2 class="name">Saldo</h2>
+<p class="desc" data-i18n="saldo">Personal finance for iPhone: end-of-month forecast, bills and savings goals.</p>
+<span class="stack">JavaScript · PWA</span>
+</div>
+</div>
+<div class="phones"><img src="shots/saldo1.webp" alt="Saldo home screen with balance and accounts" width="600" height="1300" loading="lazy"><img src="shots/saldo2.webp" alt="Saldo accounts screen" width="600" height="1300" loading="lazy"></div>
+</a>
 <a class="tile big w2 h2 nuvi evo" href="https://evoid-v2.vercel.app/login" style="background:#6C3BFF;color:#FFFFFF">
 <div class="txt">
-<div class="top"><span><span>03 · </span><span data-i18n="catSport">Sports</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="top"><span><span>05 · </span><span data-i18n="catSport">Sports</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
 <div class="body">
 <h2 class="name">EvoID</h2>
 <p class="desc" data-i18n="evoid">App for tracking player progress—covering sprinting, shooting, passing, and jumping—using specialized equipment.</p>
@@ -136,22 +160,11 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <img src="shots/evoid5.webp" alt="EvoID: A tua conta" width="600" height="1301" loading="lazy">
 </div>
 </a>
-<a class="tile big w2 shot" href="https://saldo-dashboard.vercel.app/" style="background:#FF5A1F;color:#0A0A0A">
-<div class="txt">
-<div class="top"><span><span>04 · </span><span data-i18n="catFin">Finance</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">Saldo</h2>
-<p class="desc" data-i18n="saldo">Personal finance for iPhone: end-of-month forecast, bills and savings goals.</p>
-<span class="stack">JavaScript · PWA</span>
-</div>
-</div>
-<div class="phones"><img src="shots/saldo1.webp" alt="Saldo home screen with balance and accounts" width="600" height="1300" loading="lazy"><img src="shots/saldo2.webp" alt="Saldo accounts screen" width="600" height="1300" loading="lazy"></div>
-</a>
-<div class="tile stat" style="background:#FFFFFF;color:#0A0A0A">
+<div class="tile stat w2" style="background:#FFFFFF;color:#0A0A0A">
 <span class="top" data-i18n="stat">Shipped this year</span>
-<span class="num">04</span>
+<span class="num">05</span>
 </div>
-<a id="contact" class="tile cta w3" href="mailto:swaylaportugal@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
+<a id="contact" class="tile cta w4" href="mailto:swaylaportugal@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
 <span class="top" style="color:var(--accent)" data-i18n="sayHi">Get in touch with our team.</span>
 <span class="line" data-i18n="cta">You have the idea, we have the solution! Click here.</span>
 <span class="mail">swaylaportugal@gmail.com</span>
@@ -166,7 +179,8 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
     pt: {
       navContact: 'Contacto', kicker: 'Portefólio 2026',
       bio: 'Criação de apps e websites. Solucionamos os vossos problemas.',
-      catFit: 'Fitness', catSport: 'Desporto', catFin: 'Finanças', catSocial: 'Redes sociais',
+      catFit: 'Fitness', catSport: 'Desporto', catFin: 'Finanças', catSocial: 'Redes sociais', catAuto: 'Automóvel',
+      kimbombo: 'Marketplace de peças auto para Angola: pesquisa por matrícula ou referência OEM e entrega por estafeta em até 60 min em Luanda.',
       lumio: 'As contas têm bots ou pessoas reais a interagir? Descobre aqui!',
       more: 'Mais', moreLine: 'Todo o meu código no GitHub',
       nuvifit: 'Planos de treino, receitas, contador de calorias, lista de compras, histórico e acompanhamento do progresso, Yoga e Pilates.',
@@ -174,7 +188,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
       saldo: 'Finanças pessoais para iPhone: previsão do fim do mês, despesas fixas e objetivos de poupança.',
       stat: 'Lançadas este ano', sayHi: 'Entre em contacto com a nossa Equipa.', cta: 'Tens a ideia e nós temos a solução! Clica aqui.',
       title: 'KIWABA CONSULTING · Portefólio',
-      desc: 'A KIWABA CONSULTING cria apps e websites: nuvifit, EvoID, Saldo e Lumio.',
+      desc: 'A KIWABA CONSULTING cria apps e websites: nuvifit, EvoID, Saldo, Lumio e Kimbombo.',
       toggle: 'Switch to English'
     },
     en: { toggle: 'Mudar para português' }
