@@ -53,9 +53,9 @@ a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-of
 .nuvi .txt{display:flex;flex-direction:column;gap:20px}.nuvi .name{font-size:48px}.nuvi .desc{font-size:16px;max-width:520px}
 .nuvi .txt,.shot .txt{container-type:inline-size}
 .tile.kimbo .name{font-size:min(48px,14cqi)}.tile.evo .name{font-size:min(48px,11cqi)}.tile.shot .name{font-size:min(48px,17cqi)}
-.evo .lead{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4)}
+.nuvi .lead{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4)}
 .strip{display:flex;gap:10px;align-items:flex-end;min-height:0}
-.strip .web{flex:2 1 0;align-self:stretch;height:auto;aspect-ratio:auto;object-position:left top}
+.nuvi .strip{justify-content:center}.nuvi .strip img{max-width:calc((100% - 40px) / 5)}
 .strip img{flex:1 1 0;min-width:0;width:100%;height:auto;aspect-ratio:600/1301;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4);background:#fff}
 .bento .tile img{box-sizing:border-box;border:1px solid rgba(10,10,10,.22);box-shadow:0 2px 4px rgba(10,10,10,.14),0 14px 30px -8px rgba(10,10,10,.5)}
 footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
@@ -64,8 +64,9 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
  .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .bento>.tile{grid-column:auto;grid-row:auto;min-height:240px}
  .shot{grid-template-columns:minmax(0,1fr)}.phones{height:auto}.shot .phones img{width:calc(50% - 6px);height:auto;aspect-ratio:600/1300}.shot img{height:auto;aspect-ratio:16/10}
- .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:-16px -8px -24px;padding:16px 8px 44px;scroll-padding-inline:8px;scrollbar-width:none}.strip img{flex:0 0 42%;scroll-snap-align:start}.strip .web{flex:0 0 85%}.evo .lead{flex:none;height:auto;aspect-ratio:16/10}
+ .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:-16px -8px -24px;padding:16px 8px 44px;scroll-padding-inline:8px;scrollbar-width:none}.strip img{flex:0 0 42%;scroll-snap-align:start}.nuvi .lead{flex:none;height:auto;aspect-ratio:16/10}
 
+ .nuvi .strip{justify-content:flex-start}.nuvi .strip img{max-width:none}
  .stat .num{font-size:96px}
 }
 @media (prefers-reduced-motion:reduce){.tile{transition:none}a.tile:hover{transform:none}}
@@ -97,6 +98,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <span class="stack">JavaScript · Supabase · PWA</span>
 </div>
 </div>
+<img class="lead" src="shots/nuvifit.jpg" alt="nuvifit on desktop" width="800" height="500" loading="lazy" style="object-position:center top">
 <div class="strip">
 <img src="shots/nuvifit1.webp" alt="nuvifit: Hoje" width="600" height="1301" loading="lazy">
 <img src="shots/nuvifit2.webp" alt="nuvifit: Treinos" width="600" height="1301" loading="lazy">
@@ -114,6 +116,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <span class="stack">Next.js · Supabase</span>
 </div>
 </div>
+<img class="lead" src="shots/kimbombo.jpg" alt="Kimbombo: home page on desktop" width="800" height="500" loading="lazy">
 <div class="strip">
 <img src="shots/kimbombo1.jpg" alt="Kimbombo: Início" width="600" height="1300" loading="lazy">
 <img src="shots/kimbombo2.jpg" alt="Kimbombo: Entregas" width="600" height="1300" loading="lazy">
@@ -131,8 +134,8 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <span class="stack">Web app</span>
 </div>
 </div>
+<img class="lead" src="shots/lumio.webp" alt="Lumio home page" width="1280" height="800" loading="lazy">
 <div class="strip">
-<img class="web" src="shots/lumio.webp" alt="Lumio home page" width="1280" height="800" loading="lazy">
 <img src="shots/lumio1.webp" alt="Lumio: Bot ou pessoa?" width="600" height="1301" loading="lazy">
 <img src="shots/lumio2.webp" alt="Lumio: Analisar perfil" width="600" height="1301" loading="lazy">
 <img src="shots/lumio3.webp" alt="Lumio: Resultado" width="600" height="1301" loading="lazy">
