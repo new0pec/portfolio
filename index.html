@@ -50,7 +50,6 @@ a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-of
 .shot .name{font-size:48px}.shot .desc{font-size:16px}
 .phones{display:flex;justify-content:center;align-items:stretch;gap:12px;min-height:0;height:100%}
 .phones img{width:auto;height:100%;aspect-ratio:600/1300;object-fit:cover;object-position:top;border-radius:16px;box-shadow:0 8px 24px -8px rgba(10,10,10,.4)}
-.kimbo .txt{container-type:inline-size}.shot.kimbo .name{font-size:min(48px,14cqi)}
 .nuvi .txt{display:flex;flex-direction:column;gap:20px}.nuvi .name{font-size:48px}.nuvi .desc{font-size:16px;max-width:520px}
 .evo .lead{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4)}
 .strip{display:flex;gap:10px;align-items:flex-end;min-height:0}
@@ -65,6 +64,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
  .shot{grid-template-columns:minmax(0,1fr)}.phones{height:auto}.shot .phones img{width:calc(50% - 6px);height:auto;aspect-ratio:600/1300}.shot img{height:auto;aspect-ratio:16/10}
  .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:-16px -8px -24px;padding:16px 8px 44px;scroll-padding-inline:8px;scrollbar-width:none}.strip img{flex:0 0 42%;scroll-snap-align:start}.strip .web{flex:0 0 85%}.evo .lead{flex:none;height:auto;aspect-ratio:16/10}
 
+ .nuvi.kimbo .name{font-size:clamp(28px,10vw,48px)}
  .stat .num{font-size:96px}
 }
 @media (prefers-reduced-motion:reduce){.tile{transition:none}a.tile:hover{transform:none}}
@@ -104,7 +104,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <img src="shots/nuvifit5.webp" alt="nuvifit: Perfil" width="600" height="1301" loading="lazy">
 </div>
 </a>
-<a class="tile big w2 shot kimbo" href="https://kimbombo.com" style="background:#FFC93C;color:#0A0A0A">
+<a class="tile big w2 h2 nuvi kimbo" href="https://kimbombo.com" style="background:#FFC93C;color:#0A0A0A">
 <div class="txt">
 <div class="top"><span><span>02 · </span><span data-i18n="catAuto">Automotive</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
 <div class="body">
@@ -113,7 +113,13 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <span class="stack">Next.js · Supabase</span>
 </div>
 </div>
-<div class="phones"><img src="shots/kimbombo1.jpg" alt="Kimbombo: parts search" width="600" height="1300" loading="lazy"><img src="shots/kimbombo2.jpg" alt="Kimbombo: delivery tracking" width="600" height="1300" loading="lazy"></div>
+<div class="strip">
+<img src="shots/kimbombo1.jpg" alt="Kimbombo: Início" width="600" height="1300" loading="lazy">
+<img src="shots/kimbombo2.jpg" alt="Kimbombo: Entregas" width="600" height="1300" loading="lazy">
+<img src="shots/kimbombo3.jpg" alt="Kimbombo: Estafeta" width="600" height="1300" loading="lazy">
+<img src="shots/kimbombo4.jpg" alt="Kimbombo: Loja" width="600" height="1300" loading="lazy">
+<img src="shots/kimbombo5.jpg" alt="Kimbombo: Ranking" width="600" height="1300" loading="lazy">
+</div>
 </a>
 <a class="tile big w2 h2 nuvi" href="https://lumiobots.com" style="background:#7FD1C1;color:#0A0A0A">
 <div class="txt">
@@ -164,7 +170,7 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <span class="top" data-i18n="stat">Shipped this year</span>
 <span class="num">05</span>
 </div>
-<a id="contact" class="tile cta w4" href="mailto:swaylaportugal@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
+<a id="contact" class="tile cta w2" href="mailto:swaylaportugal@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
 <span class="top" style="color:var(--accent)" data-i18n="sayHi">Get in touch with our team.</span>
 <span class="line" data-i18n="cta">You have the idea, we have the solution! Click here.</span>
 <span class="mail">swaylaportugal@gmail.com</span>
