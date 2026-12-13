@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIWABA CONSULTING · Portfolio</title>
-<meta name="description" content="KIWABA CONSULTING builds apps and websites: nevufit, Evolutionnow, MoneyDash, Lumio and Kimbombo.">
+<meta name="description" content="KIWABA CONSULTING builds apps and websites: nevufit, Evolutionnow, MoneyDash, Lumio, Kimbombo and nevu salon.">
 <meta name="theme-color" content="#E9E6DF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -52,7 +52,7 @@ a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-of
 .phones img{width:auto;height:100%;aspect-ratio:600/1300;object-fit:cover;object-position:top;border-radius:16px;box-shadow:0 8px 24px -8px rgba(10,10,10,.4)}
 .nuvi .txt{display:flex;flex-direction:column;gap:20px}.nuvi .name{font-size:48px}.nuvi .desc{font-size:16px;max-width:520px}
 .nuvi .txt,.shot .txt{container-type:inline-size}
-.tile.kimbo .name{font-size:min(48px,14cqi)}.tile.evo .name{font-size:min(48px,11cqi)}.tile.shot .name{font-size:min(48px,17cqi)}
+.tile.kimbo .name{font-size:min(48px,14cqi)}.tile.evo .name{font-size:min(48px,11cqi)}.tile.salon .name{font-size:min(48px,11cqi)}.tile.shot .name{font-size:min(48px,17cqi)}
 .nuvi .lead{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4)}
 .strip{display:flex;gap:10px;align-items:flex-end;min-height:0}
 .nuvi .strip{justify-content:center}.nuvi .strip img{max-width:calc((100% - 40px) / 5)}
@@ -170,9 +170,27 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
 <img src="shots/evoid5.webp" alt="Evolutionnow: A tua conta" width="600" height="1301" loading="lazy">
 </div>
 </a>
+<a class="tile big w2 h2 nuvi salon" href="https://nevusalon.com" style="background:#A3836B;color:#0A0A0A">
+<div class="txt">
+<div class="top"><span><span>06 · </span><span data-i18n="catBeauty">Beauty</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+<div class="body">
+<h2 class="name">nevu <span style="color:#FFFFFF">salon.</span></h2>
+<p class="desc" data-i18n="nevusalon">Hair salon website with online booking in about a minute: choose the service, the stylist and the time. Has its own shop.</p>
+<span class="stack">JavaScript · Neon</span>
+</div>
+</div>
+<img class="lead" src="shots/nevusalon.jpg" alt="nevu salon home page on desktop" width="800" height="500" loading="lazy" style="object-position:center 55%">
+<div class="strip">
+<img src="shots/nevusalon1.jpg" alt="nevu salon: Início" width="600" height="1300" loading="lazy">
+<img src="shots/nevusalon2.jpg" alt="nevu salon: Serviços e preços" width="600" height="1300" loading="lazy">
+<img src="shots/nevusalon3.jpg" alt="nevu salon: Equipa" width="600" height="1300" loading="lazy">
+<img src="shots/nevusalon4.jpg" alt="nevu salon: Marcação" width="600" height="1300" loading="lazy">
+<img src="shots/nevusalon5.jpg" alt="nevu salon: Loja" width="600" height="1300" loading="lazy">
+</div>
+</a>
 <div class="tile stat w2" style="background:#FFFFFF;color:#0A0A0A">
 <span class="top" data-i18n="stat">Shipped this year</span>
-<span class="num">05</span>
+<span class="num">06</span>
 </div>
 <a id="contact" class="tile cta w2" href="mailto:kiwabaconsulting@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
 <span class="top" style="color:var(--accent)" data-i18n="sayHi">Get in touch with our team.</span>
@@ -189,16 +207,17 @@ footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
     pt: {
       navContact: 'Contacto', kicker: 'Portefólio 2026',
       bio: 'Criação de apps e websites. Solucionamos os vossos problemas.',
-      catFit: 'Fitness', catSport: 'Desporto', catFin: 'Finanças', catSocial: 'Redes sociais', catAuto: 'Automóvel',
+      catFit: 'Fitness', catSport: 'Desporto', catFin: 'Finanças', catSocial: 'Redes sociais', catAuto: 'Automóvel', catBeauty: 'Beleza',
       kimbombo: 'Marketplace de peças auto para Angola: pesquisa por matrícula ou referência OEM e entrega por estafeta em até 60 min em Luanda.',
       lumio: 'As contas têm bots ou pessoas reais a interagir? Descobre aqui!',
       more: 'Mais', moreLine: 'Todo o meu código no GitHub',
       nuvifit: 'Planos de treino, receitas, contador de calorias, lista de compras, histórico e acompanhamento do progresso, Yoga e Pilates.',
+      nevusalon: 'Site de cabeleireiro com marcação online em cerca de um minuto: escolha o serviço, o profissional e a hora. Tem loja própria.',
       evoid: 'App para acompanhar a evolução dos jogadores (sprint, remate, passe e salto) com equipamento especializado.',
       saldo: 'Finanças pessoais para iPhone: previsão do fim do mês, despesas fixas e objetivos de poupança.',
       stat: 'Lançadas este ano', sayHi: 'Entre em contacto com a nossa Equipa.', cta: 'Tens a ideia e nós temos a solução! Clica aqui.',
       title: 'KIWABA CONSULTING · Portefólio',
-      desc: 'A KIWABA CONSULTING cria apps e websites: nevufit, Evolutionnow, MoneyDash, Lumio e Kimbombo.',
+      desc: 'A KIWABA CONSULTING cria apps e websites: nevufit, Evolutionnow, MoneyDash, Lumio, Kimbombo e nevu salon.',
       toggle: 'Switch to English'
     },
     en: { toggle: 'Mudar para português' }
