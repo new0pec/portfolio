@@ -141,17 +141,18 @@ let L=(store('lang')||((navigator.language||'').toLowerCase().startsWith('pt')?'
 const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
 if(!gl)root.classList.add('flat');
 const wideView=matchMedia('(min-width:701px) and (min-aspect-ratio:1/1)');
-let W,H,G=1,big,cx,cy,cw,ch,focal,sheet,off=0;
+let W,H,G=1,big,cx,cy,cw,ch,step,focal,sheet,off=0;
 const size=()=>{
   W=cv.clientWidth;H=cv.clientHeight;big=wideView.matches;const h=stage.clientHeight;
   const top=big?84:$('.lead').getBoundingClientRect().bottom-stage.getBoundingClientRect().top+14,room=h-top-(big?104:92);
   if(big){ch=Math.min(room*.9,W*.5/1.55);cw=ch*1.55;cx=W*.69}else{ch=Math.min(room,W*1.1);cw=ch*.69;cx=W/2}
+  step=W-cx+cw/2+24; // distância entre dois cartões: o seguinte espera mesmo fora do ecrã
   cy=top+room/2;focal=Math.max(W,H)*1.1;
   const m=big?36:14;sheet={x:W/2,y:innerHeight/2,w:W-2*m,h:innerHeight-28};
   const g=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*g)||cv.height!==Math.round(H*g)){cv.width=Math.round(W*g);cv.height=Math.round(H*g)}G=g;
 };
 
-/* A onda: T vai de 0 (imagem X) a 1 (imagem Y); J é o ponto onde nasce. */
+/* A onda: T vai de 0 a 1 e J é o ponto onde nasce. Por onde ela passa, a imagem muda de g para g2 (1 visível, 0 só a cor). */
 const WAVE=`uniform vec2 Z,J;uniform float T;
 vec4 wave(vec2 p){vec2 r=(p-J)*Z;float d=length(r)/length(max(J,1.-J)*Z);float q=atan(r.y,r.x);d*=1.+.03*sin(q*3.+T*5.)+.02*sin(q*5.-T*4.);
 float s=(d-T*1.75+.4)/.36,e=exp(-s*s*1.5)*smoothstep(0.,.14,T)*smoothstep(1.,.84,T);return vec4(r/(length(r)+1.),s,e);}`;
@@ -161,11 +162,11 @@ ${WAVE}
 void main(){vec3 k=vec3((p-.5)*Z,0.);uv=p;vec4 q=wave(p);k.z=sin(q.z*6.)*q.w*Z.y*.085;k.xy+=q.xy*cos(q.z*6.)*q.w*Z.x*.045;
 vec3 w=N*k+O;py=w.y;if(M>0.)w.y=2.*M-w.y;gl_Position=vec4(w.x*2./V.x*F,-w.y*2./V.y*F,0.,F-w.z);}`;
 const FS=`#version 300 es
-precision highp float;in vec2 uv;in float py;uniform sampler2D X,Y;uniform vec3 C,E;uniform float r,a,g,g2,A,L,M;out vec4 o;
+precision highp float;in vec2 uv;in float py;uniform sampler2D X;uniform vec3 C;uniform float r,a,g,g2,A,L,M;out vec4 o;
 ${WAVE}
 vec3 pick(sampler2D s,vec2 t,vec3 c,float k){float R=Z.x/Z.y;t.y=t.y*A/R;if(R<A*.995)k*=1.-smoothstep(.86,1.,t.y);return mix(c,texture(s,t).rgb,k);}
 void main(){vec2 t=uv,d=abs((uv-.5)*Z)-Z*.5+r;float q=length(max(d,0.))+min(max(d.x,d.y),0.)-r,m=1.-smoothstep(-.7,.7,q/max(fwidth(q),.0001));
-vec4 w=wave(uv);float s=w.z*6.;t+=w.xy*cos(s)*w.w*.07;vec3 c=mix(pick(X,t,C,g),pick(Y,t,E,g2),smoothstep(.16,-.16,w.z));
+vec4 w=wave(uv);float s=w.z*6.;t+=w.xy*cos(s)*w.w*.07;vec3 c=pick(X,t,C,mix(g,g2,smoothstep(.16,-.16,w.z)));
 c*=1.-.38*w.w*max(0.,-sin(s-.7));c+=w.w*(.12*max(0.,sin(s-.7))+.34*pow(max(0.,sin(s-.7)),9.));
 c*=L;float al=a*m;if(M>0.)al*=.28*smoothstep(M-Z.y*.75,M,py)*step(py,M);o=vec4(c*al,al);}`;
 const FV=`#version 300 es
@@ -216,7 +217,7 @@ function paint(i){
 const paintAll=()=>gl&&apps.forEach((_,i)=>paint(i));
 
 /* Um cartão: app, tamanho, posição do centro e rotações. */
-const card=(i,o)=>({i:mod(i),w:cw,h:ch,x:cx,y:cy-off,rx:0,ry:0,rz:0,r:big?24:20,a:1,g:1,g2:0,T:0,org:[0,0],...o});
+const card=(i,o)=>({i:mod(i),w:cw,h:ch,x:cx,y:cy-off,rx:0,ry:0,rz:0,r:big?24:20,a:1,g:1,T:0,org:[0,0],...o});
 const full=(i,o)=>card(i,{w:sheet.w,h:sheet.h,x:sheet.x,y:sheet.y,g:0,r:18,...o});
 const grow=(q,p)=>({...q,w:lerp(q.w,sheet.w,p),h:lerp(q.h,sheet.h,p),x:lerp(q.x,sheet.x,p),y:lerp(q.y,sheet.y,p),r:lerp(q.r,18,p)});
 const place3=q=>{
@@ -230,14 +231,19 @@ const place3=q=>{
 const wrap=(d,lo)=>{d=(d-lo)%N;return(d<0?d+N:d)+lo};
 const tilt=()=>big?-.2:.16;
 const scenes={
-  home(){const n=Math.floor(pos+1e-3),f=clamp(pos-n);return card(n,{j:mod(n+1),T:f<1e-3?0:f,org:[1,.7],g2:1,ry:tilt()*(1-.6*Math.sin(PI*f)),rx:.05})},
-  open(){return{...grow(card(cur,{T:p1,org:tapAt}),cubicInOut(p1)),ry:tilt()*(1-p1),rx:.05*(1-p1)}},
-  page(){return full(cur)},
-  swap(){return full(cur,{j:to,T:p1,org:[dir>0?1:0,.6],g2:sm(Math.sin(PI*p1)*1.6)*.999})}
+  // O cartão que sai e o que entra andam com o dedo, e a mesma onda atravessa os dois.
+  home(){
+    const n=Math.floor(pos+1e-3),f=clamp(pos-n),T=f<1e-3?0:f;
+    return [0,1].filter(k=>(k?T:1)&&(n+k>=0||!intro)).map(k=>{const d=k-T;
+      return card(n+k,{x:cx+d*step,T,org:[1-k,.7],ry:tilt()*(1-Math.abs(d))+d*.5,rx:.05,a:big&&d<0?1-sm(-d*1.7):1})});
+  },
+  open(){return[{...grow(card(cur,{T:p1,org:tapAt,g2:0}),cubicInOut(p1)),ry:tilt()*(1-p1),rx:.05*(1-p1)}]},
+  page(){return[full(cur)]},
+  swap(){const on=dir>0?1:0;return[full(cur,{x:sheet.x-dir*p1*W,T:p1,org:[on,.6]}),full(to,{x:sheet.x+dir*(1-p1)*W,T:p1,org:[1-on,.6],g:1-sm((p1-.45)/.3)})]}
 };
 
 /* Estado: na coleção, a abrir ou fechar, numa página ou a trocar de página. */
-let phase='home',pos=0,goal=0,vel=0,held=false,cur=-1,want=-1,to=0,dir=1,p1=0,enter=0,tapAt=[.5,.5],busy=false,ready=false,page=null,pushed=false;
+let phase='home',pos=0,goal=0,vel=0,held=false,cur=-1,want=-1,to=0,dir=1,p1=0,enter=0,tapAt=[.5,.5],busy=false,ready=false,intro=true,page=null,pushed=false;
 const near=()=>mod(Math.round(pos));
 function draw(){
   if(!gl||!prog||!tex[N-1])return;
@@ -245,19 +251,19 @@ function draw(){
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   if(home>0&&floor>0){
     gl.useProgram(floorProg.p);gl.bindVertexArray(quad[0]);const u=floorProg.u;
-    gl.uniform2f(u.V,W,H);gl.uniform1f(u.F,focal);gl.uniform1f(u.Y,floor);gl.uniform1f(u.O,pos*cw);gl.uniform1f(u.G,cv.height/H);gl.uniform1f(u.L,big?110:70);
+    gl.uniform2f(u.V,W,H);gl.uniform1f(u.F,focal);gl.uniform1f(u.Y,floor);gl.uniform1f(u.O,pos*step);gl.uniform1f(u.G,cv.height/H);gl.uniform1f(u.L,big?110:70);
     gl.uniform1f(u.a,home*.42);gl.uniform3f(u.C,.8,.8,.8);gl.drawArrays(gl.TRIANGLES,0,6);
   }
-  const q=place3(scenes[phase]()),j=q.j??q.i,u=prog.u;
-  gl.useProgram(prog.p);gl.bindVertexArray(water[0]);
-  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[j]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[q.i]);
-  gl.uniform2f(u.V,W,H);gl.uniform1f(u.F,focal);gl.uniform1f(u.A,cw/ch);gl.uniform1i(u.X,0);gl.uniform1i(u.Y,1);
-  gl.uniform2f(u.Z,q.w,q.h);gl.uniform3fv(u.O,q.o);gl.uniformMatrix3fv(u.N,false,q.m);gl.uniform1f(u.T,q.T);gl.uniform2fv(u.J,q.org);
-  gl.uniform1f(u.r,q.r);gl.uniform1f(u.g,q.g);gl.uniform1f(u.g2,q.g2);gl.uniform1f(u.L,.5+.5*Math.pow(clamp(Math.abs(q.m[8])),.8));
-  gl.uniform3fv(u.C,rgb(apps[q.i].c));gl.uniform3fv(u.E,rgb(apps[j].c));
-  const show=phase==='home'?enter:1;
-  if(home>0&&floor>0){gl.uniform1f(u.M,floor);gl.uniform1f(u.a,home);gl.drawArrays(gl.TRIANGLES,0,water[1])}
-  gl.uniform1f(u.M,0);gl.uniform1f(u.a,show);gl.drawArrays(gl.TRIANGLES,0,water[1]);
+  const u=prog.u,show=phase==='home'?enter:1;
+  gl.useProgram(prog.p);gl.bindVertexArray(water[0]);gl.activeTexture(gl.TEXTURE0);
+  gl.uniform2f(u.V,W,H);gl.uniform1f(u.F,focal);gl.uniform1f(u.A,cw/ch);gl.uniform1i(u.X,0);
+  for(const q of scenes[phase]().map(place3)){
+    gl.bindTexture(gl.TEXTURE_2D,tex[q.i]);gl.uniform3fv(u.C,rgb(apps[q.i].c));
+    gl.uniform2f(u.Z,q.w,q.h);gl.uniform3fv(u.O,q.o);gl.uniformMatrix3fv(u.N,false,q.m);gl.uniform1f(u.T,q.T);gl.uniform2fv(u.J,q.org);
+    gl.uniform1f(u.r,q.r);gl.uniform1f(u.g,q.g);gl.uniform1f(u.g2,q.g2??q.g);gl.uniform1f(u.L,.5+.5*Math.pow(clamp(Math.abs(q.m[8])),.8));
+    if(home>0&&floor>0){gl.uniform1f(u.M,floor);gl.uniform1f(u.a,home*q.a);gl.drawArrays(gl.TRIANGLES,0,water[1])}
+    gl.uniform1f(u.M,0);gl.uniform1f(u.a,show*q.a);gl.drawArrays(gl.TRIANGLES,0,water[1]);
+  }
 }
 
 /* Relógio único: mola, transições e desenho no mesmo fotograma. */
@@ -266,13 +272,13 @@ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
 const tick=now=>{
   const dt=Math.min((now-last)/1000,.05);last=now;raf=0;
   for(const t of [...live]){t.t+=dt;const p=clamp((t.t-t.at)/t.dur);if(t.t>=t.at)t.fn(t.ease(p));if(p>=1){live.delete(t);t.done()}}
-  if(rm){pos=goal;vel=0}else for(let k=0;k<5;k++){const h=dt/5;if(held){const v=(goal-pos)*22;pos+=v*h;vel=v}else{vel+=(30*(goal-pos)-10.5*vel)*h;pos+=vel*h}}
+  if(rm){pos=goal;vel=0}else for(let k=0;k<5;k++){const h=dt/5;if(held){const v=(goal-pos)*40;pos+=v*h;vel=v}else{vel+=(40*(goal-pos)-11.6*vel)*h;pos+=vel*h}}
   if(!held&&Math.abs(goal-pos)<.0008&&Math.abs(vel)<.004){pos=goal;vel=0}
   caption();draw();if(live.size||held||pos!==goal||vel)wake();
 };
 const tween=(dur,ease,fn,at=0)=>new Promise(done=>{if(rm){fn(1);wake();return done()}fn(0);live.add({dur,ease,fn,at,t:0,done});wake()});
-const turn=d=>{if(cur<0&&!busy){goal=Math.round(goal)+d;wake()}};
-const bring=i=>{goal=Math.round(goal);goal+=wrap(i-goal,-2)};
+const turn=d=>{if(cur<0&&!busy){intro=false;goal=Math.round(goal)+d;wake()}};
+const bring=i=>{intro=false;goal=Math.round(goal);goal+=wrap(i-goal,-2)};
 const settle=()=>{bring(cur);pos=goal;vel=0};
 let shown='';
 const caption=()=>{const s=`${U.see[L]} ${label(apps[near()])}`;if(s!==shown)opener.textContent=shown=s};
@@ -296,6 +302,7 @@ function build(i){
 <div class="stack"><img class="shot" draggable="false" src="${pic(a.f)}" alt="${nm} ${U.desk[L]}">${a.g[L].map((t,k)=>`<figure><img draggable="false" src="${pic(a.f+(k+1))}" alt="${nm}: ${t}"><figcaption>${t}</figcaption></figure>`).join('')}</div></div>`;
   place(p);document.body.append(p);lines(p.querySelector('p'),a.d[L]);return p;
 }
+const slide=(p,k)=>p.style.transform=k?`translateX(${k*W}px)`:''; // a página anda com o seu cartão
 const place=p=>{Object.assign(p.style,{left:sheet.x-sheet.w/2+'px',top:sheet.y-sheet.h/2+'px',width:sheet.w+'px',height:sheet.h+'px'});closeBtn.style.left=sheet.x+sheet.w/2-60+'px';closeBtn.style.top=(big?sheet.y-sheet.h/2+14:sheet.y+sheet.h/2-60)+'px'};
 // Parte o texto em linhas, para cada uma subir de trás da sua máscara.
 function lines(el,text){
@@ -329,9 +336,9 @@ async function close(){
 // Trocar de projeto sem sair da página; "from" é o ponto onde o dedo largou.
 async function swap(i,d,from=0){
   busy=true;const old=page;dir=d;to=i;phase='swap';old.inert=true;
-  const o0=old.style.opacity===''?1:+old.style.opacity;tween(.18,quadOut,p=>old.style.opacity=o0*(1-p));
+  const o0=old.style.opacity===''?1:+old.style.opacity;tween(.4,quadOut,p=>old.style.opacity=o0*(1-p));
   page=build(to);const t=1.2*(1-from*.5);reveal(page,t*.6);
-  await tween(t,from?quadOut:sineInOut,p=>p1=lerp(from,1,p));
+  await tween(t,from?quadOut:sineInOut,p=>{p1=lerp(from,1,p);slide(old,-dir*p1);slide(page,dir*(1-p1))});
   old.remove();cur=to;phase='page';settle();page.focus({preventScroll:true});
 }
 
@@ -362,9 +369,9 @@ document.querySelectorAll('.row').forEach((e,i)=>e.onclick=async v=>{
 /* Coleção: arrastar para o lado e tocar. Para cima e para baixo, a página desliza normalmente. */
 let grab=null;
 const inside=(q,x,y)=>{let s=0;return q.pts.every((a,k)=>{const b=q.pts[(k+1)%4],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);s=s||Math.sign(c);return Math.sign(c)===s||!c})};
-cv.onpointerdown=e=>{if(busy||cur>=0||!ready)return;cv.setPointerCapture(e.pointerId);cv.classList.add('held');grab={x:e.clientX,y:e.clientY,g:pos,far:0,t:e.timeStamp,last:0,v:0};goal=pos;held=true;wake()};
+cv.onpointerdown=e=>{if(busy||cur>=0||!ready)return;intro=false;cv.setPointerCapture(e.pointerId);cv.classList.add('held');grab={x:e.clientX,y:e.clientY,g:pos,far:0,t:e.timeStamp,last:0,v:0};goal=pos;held=true;wake()};
 cv.onpointermove=e=>{
-  if(!grab)return;const d=-(e.clientX-grab.x)/(big?W*.42:W)*1.1;
+  if(!grab)return;const d=(grab.x-e.clientX)/step;
   grab.far=Math.max(grab.far,Math.hypot(e.clientX-grab.x,e.clientY-grab.y));const dt=e.timeStamp-grab.t;
   if(dt>0){grab.v=.6*(d-grab.last)/dt+.4*grab.v;grab.last=d;grab.t=e.timeStamp}goal=grab.g+d;wake();
 };
@@ -372,14 +379,14 @@ cv.onpointerup=cv.onpointercancel=e=>{
   if(!grab)return;const q=grab;grab=null;held=false;cv.classList.remove('held');wake();
   if(e.type==='pointercancel'){goal=Math.round(q.g);return}
   if(q.far<8){
-    goal=Math.round(q.g);const h=place3(scenes.home()),y=e.clientY+scrollY;
+    goal=Math.round(q.g);const h=place3(card(goal,{ry:tilt(),rx:.05})),y=e.clientY+scrollY;
     if(!inside(h,e.clientX,y))return;
     const [a,b,,d]=h.pts;tapAt=[clamp((e.clientX-a[0])/(b[0]-a[0])),clamp((y-a[1])/(d[1]-a[1]))];ask(mod(goal));return;
   }
-  const v=e.timeStamp-q.t<80?q.v*1000:0,n=Math.round(q.g);goal=clamp(Math.round(goal+v*.22),n-2,n+2);vel=clamp(v,-6,6);
+  const v=e.timeStamp-q.t<80?q.v*1000:0,n=Math.round(q.g);m=goal-n+v*.22;goal=n+(Math.abs(m)>.18?Math.sign(m)*Math.max(1,Math.round(Math.abs(goal-n))):0);vel=clamp(v,-6,6);
 };
 let rest=0;
-cv.addEventListener('wheel',e=>{if(cur>=0||busy||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();goal+=e.deltaX/600;wake();clearTimeout(rest);rest=setTimeout(()=>{goal=Math.round(goal);wake()},160)},{passive:false});
+cv.addEventListener('wheel',e=>{if(cur>=0||busy||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();intro=false;goal+=e.deltaX/step;wake();clearTimeout(rest);rest=setTimeout(()=>{goal=Math.round(goal);wake()},160)},{passive:false});
 
 /* Página: arrastar para o lado leva ao projeto seguinte, com a onda presa ao dedo. */
 let pull=null,moved=false;
@@ -387,12 +394,12 @@ addEventListener('pointerdown',e=>{moved=false;pull=!busy&&page?.contains(e.targ
 addEventListener('pointermove',e=>{
   if(!pull||busy)return;const dx=e.clientX-pull.x,dy=e.clientY-pull.y;
   if(!pull.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;pull.on=moved=true}
-  dir=dx<0?1:-1;to=mod(cur+dir);phase='swap';pull.p=p1=clamp(Math.abs(dx)/W*.75,0,.9);page.style.opacity=clamp(1-p1*5);wake();
+  dir=dx<0?1:-1;to=mod(cur+dir);phase='swap';pull.p=p1=clamp(Math.abs(dx)/W,0,.95);slide(page,-dir*p1);page.style.opacity=clamp(1-p1*1.6);wake();
 });
 const end=e=>{
   const s=pull;pull=null;if(!s?.on||busy)return;const v=Math.abs(e.clientX-s.x)/(e.timeStamp-s.t);
   if(e.type==='pointerup'&&(s.p>.22||v>.5))return ask(to,dir,s.p);
-  busy=true;tween(.35,quadOut,k=>{p1=s.p*(1-k);page.style.opacity=clamp(1-p1*5)}).then(()=>{phase='page';page.style.opacity='';busy=false;wake();go()});
+  busy=true;tween(.35,quadOut,k=>{p1=s.p*(1-k);slide(page,-dir*p1);page.style.opacity=clamp(1-p1*1.6)}).then(()=>{phase='page';page.style.opacity='';busy=false;wake();go()});
 };
 addEventListener('pointerup',end);addEventListener('pointercancel',end);
 addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
