@@ -1,253 +1,420 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIWABA CONSULTING · Portfolio</title>
-<meta name="description" content="KIWABA CONSULTING builds apps and websites: nevufit, Evolutionnow, MoneyDash, Lumio, Kimbombo and nevu salon.">
-<meta name="theme-color" content="#E9E6DF">
+<meta name="description" content="KIWABA CONSULTING builds apps and websites: nevufit, Evolutionnow, MoneyDash, Lumio, Kimbombo and nevusalon.">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#E9E6DF;--ink:#0A0A0A;--accent:#C8FF2E}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--paper:#E9E6DF;--ink:#0A0A0A;--accent:#C8FF2E;color-scheme:dark;background:var(--ink);scroll-behavior:smooth;scrollbar-gutter:stable}
+:root.locked{overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:#fff;font:500 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:24px 24px 64px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:8px 4px 24px;font-weight:700}
-.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;border:0;font:inherit;cursor:pointer}
-.pill.dark{background:var(--ink);color:#fff}.pill.light{background:#fff;color:var(--ink)}
-.pill.lang{background:var(--accent);color:var(--ink)}
-.lang .on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.lang .off{opacity:.55}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(6,392px);grid-auto-rows:280px;gap:16px}
-.tile{border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-decoration:none;overflow:hidden;box-shadow:0 1px 2px rgba(10,10,10,.06),0 14px 32px -10px rgba(10,10,10,.28);transition:transform .15s ease,box-shadow .15s ease}
-a.tile:hover,a.tile:focus-visible{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 2px 4px rgba(10,10,10,.08),0 24px 44px -12px rgba(10,10,10,.36)}
-a.tile:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.w2{grid-column:span 2}.w4{grid-column:1/-1}.w3{grid-column:span 3}.h2{grid-row:span 2}
-.top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-.body{display:flex;flex-direction:column;gap:8px}
-.name{margin:0;font-family:Unbounded,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.04em}
-.desc{margin:0;line-height:1.4;font-weight:500}
-.stack{font-size:12px;font-weight:600;opacity:.85}
-.hero{background:var(--ink);color:#fff;padding:36px;gap:24px;container-type:inline-size}
-.hero .kicker{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
-.hero h1{margin:0;font-family:Unbounded,sans-serif;font-weight:800;font-size:min(80px,12cqi);line-height:.92;letter-spacing:-.05em}
-.hero p{margin:0;font-size:22px;line-height:1.45;color:#D4D4D4;max-width:480px}
-.big .name{font-size:60px}.big .desc{font-size:18px}
-.small .name{font-size:38px}.small .desc{font-size:15px}
-.stat .num{font-family:Unbounded,sans-serif;font-weight:800;font-size:120px;line-height:.8;letter-spacing:-.06em}
-.cta .line{font-family:Unbounded,sans-serif;font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.03em}
-.cta .mail{font-size:16px;color:#D4D4D4;overflow-wrap:anywhere}
-.nuvi .txt{display:flex;flex-direction:column;gap:20px}.nuvi .name{font-size:48px}.nuvi .desc{font-size:16px;max-width:520px}
-.nuvi .txt{container-type:inline-size}
-.tile.kimbo .name{font-size:min(48px,14cqi)}.tile.evo .name{font-size:min(48px,11cqi)}.tile.salon .name{font-size:min(48px,11cqi)}.tile.money .name{font-size:min(48px,13cqi)}
-.nuvi .lead{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4)}
-.strip{display:flex;gap:10px;align-items:flex-end;min-height:0}
-.nuvi .strip{justify-content:center}.nuvi .strip img{max-width:calc((100% - 40px) / 5)}
-.strip img{flex:1 1 0;min-width:0;width:100%;height:auto;aspect-ratio:600/1301;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 8px 20px -8px rgba(10,10,10,.4);background:#fff}
-.bento .tile img{box-sizing:border-box;border:1px solid rgba(10,10,10,.22);box-shadow:0 2px 4px rgba(10,10,10,.14),0 14px 30px -8px rgba(10,10,10,.5)}
-footer{padding:32px 4px 0;font-size:14px;color:#4A4A4A}
-@media (max-width:1100px){.big .name{font-size:48px}}
-@media (max-width:860px){
- .bento{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto}
- .bento>.tile{grid-column:auto;grid-row:auto;min-height:240px}
- .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:-16px -8px -24px;padding:16px 8px 44px;scroll-padding-inline:8px;scrollbar-width:none}.strip img{flex:0 0 42%;scroll-snap-align:start}.nuvi .lead{flex:none;height:auto;aspect-ratio:16/10}
-
- .nuvi .strip{justify-content:flex-start}.nuvi .strip img{max-width:none}
- .stat .num{font-size:96px}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;background:none}
+img{display:block;width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,.name,.num,.line{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:0}
+canvas{position:absolute;inset:0 0 auto;width:100%;height:100vh;height:100lvh;touch-action:pan-y;cursor:grab}
+canvas.held{cursor:grabbing}
+.locked canvas{position:fixed}
+#site{position:relative;pointer-events:none}
+#site a,#site button,.rest{pointer-events:auto}
+.stage{position:relative;height:100vh;height:100svh;min-height:520px;padding:16px max(20px,4vw) 20px;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center}
+.logo{font:800 20px Unbounded,sans-serif;text-decoration:none;margin-right:auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+#lang{background:var(--accent)}
+#lang .on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}#lang .off{opacity:.55}
+.lead{margin-top:16px}
+.kicker{color:var(--accent);font-size:14px;font-weight:700}
+.lead h1{font-size:clamp(28px,8.6vw,60px);line-height:.95;margin:6px 0 8px}
+.lead p{margin:0;color:#d4d4d4;max-width:26em}
+nav{margin-top:auto;display:flex;justify-content:center;gap:10px}
+.round{width:48px;height:48px;padding:0}
+#open{min-height:48px;min-width:190px}
+.rest{position:relative;background:var(--paper);color:var(--ink);border-radius:28px 28px 0 0;padding:clamp(36px,6vw,80px) max(20px,4vw) 28px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.head h2{font-size:clamp(26px,4.4vw,56px)}
+.stat{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;line-height:1.2;max-width:170px}
+.num{flex:none;font-size:clamp(44px,6vw,80px);line-height:.8}
+#rows{list-style:none;margin:0;padding:0;border-bottom:2px solid #0a0a0a26}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 130px;gap:8px 28px;align-items:center;padding:20px 12px;border-top:2px solid #0a0a0a26;text-decoration:none;transition:background .2s,color .2s}
+.row .name{font-size:clamp(24px,3vw,38px);line-height:1.15}
+.row .kind{font-size:14px;font-weight:700;text-align:right}
+.row:focus-visible{outline-color:var(--ink)}
+@media(hover:hover){.row:hover{background:var(--c);color:var(--t)}}
+.cta{display:flex;flex-direction:column;gap:20px;margin-top:clamp(36px,5vw,64px);padding:clamp(24px,4vw,48px);border-radius:28px;background:var(--ink);color:#fff;text-decoration:none;scroll-margin:20px}
+.cta .hi{color:var(--accent);font-weight:700}
+.cta .line{font-size:clamp(26px,4.4vw,56px);max-width:16em}
+.cta .mail{color:#d4d4d4;overflow-wrap:anywhere}
+footer{padding:28px 4px 0;font-size:14px;color:#4a4842}
+.sheet{position:fixed;z-index:4;color:var(--t);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;padding:clamp(24px,3vw,44px)}
+.sheet:focus{outline:none}.sheet::-webkit-scrollbar{display:none}
+.cat{display:block;font-size:14px;font-weight:700;margin-bottom:10px}
+.mask{display:block;overflow:hidden;overflow:clip;overflow-clip-margin:3px}
+.mask>*{display:block;will-change:transform}
+.name{width:max-content;white-space:nowrap;font-size:min(var(--max,52px),calc(100cqi / var(--n)))}
+.name i{font-style:normal;color:var(--s)}
+.shot{aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 12px 30px -8px #0a0a0a70}
+.sheet{position:fixed;z-index:4;color:var(--t);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;padding:clamp(24px,3vw,44px)}
+.sheet:focus{outline:none}.sheet::-webkit-scrollbar{display:none}
+.cols{display:grid;gap:28px;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.text{container-type:inline-size;--max:84px}
+.text .name{transform-origin:0 0}
+.text p{margin:20px 0;font-size:clamp(17px,1.6vw,22px);line-height:1.4}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills .tech{background:#ffffff66;color:inherit}
+.stack{display:flex;flex-wrap:wrap;gap:24px 14px;justify-content:center;margin-inline:-8px}
+.stack>*{flex:0 0 100%}
+.stack figure{margin:0;flex:0 0 calc(50% - 7px)}
+figure img{aspect-ratio:600/1301;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 12px 26px -8px #0a0a0a70}
+figcaption{font-size:14px;font-weight:700;margin-top:10px}
+#x{position:fixed;z-index:6;width:48px;height:48px;border-radius:50%;background:#0A0A0A;color:#fff}
+#x svg{display:block;margin:auto}
+[hidden]{display:none!important}
+html.flat .sheet{background:var(--c);border-radius:18px}
+html.flat .stage{height:auto;min-height:0;padding-bottom:48px}html.flat .stage nav{display:none}
+.sheet .cols{padding-bottom:56px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto;padding:18px 4px}.row .what{grid-area:2/1/3/3;font-size:15px;line-height:1.4}}
+@media(max-width:480px){.stat{flex-direction:column;align-items:end;gap:8px;font-size:13px;white-space:nowrap}}
+@media(max-width:400px){header .pill{font-size:14px;padding:0 13px}.logo{font-size:17px}}
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+.lead{margin:auto 0;width:34vw;padding-bottom:20px}
+.lead h1{font-size:clamp(34px,4.7vw,84px);margin:14px 0 18px}
+.lead p{font-size:clamp(17px,1.6vw,22px)}
+.stage nav{position:absolute;left:69%;bottom:24px;transform:translateX(-50%)}
 }
-@media (prefers-reduced-motion:reduce){.tile{transition:none}a.tile:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<a class="logo" href="/">KIWABA</a>
-<nav>
-<button id="lang" class="pill lang" type="button" aria-label="Mudar para português"><span data-l="pt">PT</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
-<a class="pill light" href="#contact" data-i18n="navContact">Contact</a>
-</nav>
-</header>
-<main class="bento">
-<section class="tile hero w2">
-<span class="kicker" data-i18n="kicker">Portfolio 2026</span>
-<div style="display:flex;flex-direction:column;gap:20px">
-<h1>KIWABA CONSULTING</h1>
-<p data-i18n="bio">App and website development. We solve your problems.</p>
-</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="site">
+<section class="stage">
+<header><a class="logo" href="/">KIWABA</a><button id="lang" class="pill" type="button"><span>PT</span><span aria-hidden="true">/</span><span>EN</span></button><a class="pill" href="#contact" data-t="contact">Contact</a></header>
+<div class="lead"><span class="kicker" data-t="kicker">Portfolio 2026</span><h1>KIWABA CONSULTING</h1><p data-t="bio">App and website development. We solve your problems.</p></div>
+<nav><button class="pill round" id="back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg></button><button class="pill" id="open" aria-live="polite"></button><button class="pill round" id="fwd"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></button></nav>
 </section>
-<a class="tile big w2 h2 nuvi" href="http://www.nuvifit.app" style="background:#EDE6DA;color:#0A0A0A">
-<div class="txt">
-<div class="top"><span><span>01 · </span><span data-i18n="catFit">Fitness</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">nevu<span style="color:#8F7D5E">fit</span></h2>
-<p class="desc" data-i18n="nuvifit">Workout plans, recipes, calorie counter, shopping list, history and progress tracking, Yoga and Pilates.</p>
-<span class="stack">JavaScript · Supabase · PWA</span>
-</div>
-</div>
-<img class="lead" src="shots/nuvifit.jpg" alt="nevufit on desktop" width="800" height="500" loading="lazy" style="object-position:center top">
-<div class="strip">
-<img src="shots/nuvifit1.webp" alt="nevufit: Hoje" width="600" height="1301" loading="lazy">
-<img src="shots/nuvifit2.webp" alt="nevufit: Treinos" width="600" height="1301" loading="lazy">
-<img src="shots/nuvifit3.webp" alt="nevufit: Nutrição" width="600" height="1301" loading="lazy">
-<img src="shots/nuvifit4.webp" alt="nevufit: Progresso" width="600" height="1301" loading="lazy">
-<img src="shots/nuvifit5.webp" alt="nevufit: Perfil" width="600" height="1301" loading="lazy">
-</div>
-</a>
-<a class="tile big w2 h2 nuvi kimbo" href="https://kimbombo.com" style="background:#FFC93C;color:#0A0A0A">
-<div class="txt">
-<div class="top"><span><span>02 · </span><span data-i18n="catAuto">Automotive</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">Kimbombo</h2>
-<p class="desc" data-i18n="kimbombo">Car parts marketplace for Angola: search by plate or OEM number, delivered by courier in under 60 minutes in Luanda.</p>
-<span class="stack">Next.js · Supabase</span>
-</div>
-</div>
-<img class="lead" src="shots/kimbombo.jpg" alt="Kimbombo: home page on desktop" width="800" height="500" loading="lazy">
-<div class="strip">
-<img src="shots/kimbombo1.jpg" alt="Kimbombo: Início" width="600" height="1300" loading="lazy">
-<img src="shots/kimbombo2.jpg" alt="Kimbombo: Entregas" width="600" height="1300" loading="lazy">
-<img src="shots/kimbombo3.jpg" alt="Kimbombo: Estafeta" width="600" height="1300" loading="lazy">
-<img src="shots/kimbombo4.jpg" alt="Kimbombo: Loja" width="600" height="1300" loading="lazy">
-<img src="shots/kimbombo5.jpg" alt="Kimbombo: Ranking" width="600" height="1300" loading="lazy">
-</div>
-</a>
-<a class="tile big w2 h2 nuvi" href="https://lumiobots.com" style="background:#7FD1C1;color:#0A0A0A">
-<div class="txt">
-<div class="top"><span><span>03 · </span><span data-i18n="catSocial">Social media</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">Lumio</h2>
-<p class="desc" data-i18n="lumio">Do the accounts feature bots or real people interacting? Find out here!</p>
-<span class="stack">Web app</span>
-</div>
-</div>
-<img class="lead" src="shots/lumio.webp" alt="Lumio home page" width="1280" height="800" loading="lazy">
-<div class="strip">
-<img src="shots/lumio1.webp" alt="Lumio: Bot ou pessoa?" width="600" height="1301" loading="lazy">
-<img src="shots/lumio2.webp" alt="Lumio: Analisar perfil" width="600" height="1301" loading="lazy">
-<img src="shots/lumio3.webp" alt="Lumio: Resultado" width="600" height="1301" loading="lazy">
-</div>
-</a>
-<a class="tile big w2 h2 nuvi money" href="https://saldo-dashboard.vercel.app/" style="background:#FF5A1F;color:#0A0A0A">
-<div class="txt">
-<div class="top"><span><span>04 · </span><span data-i18n="catFin">Finance</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">Money<wbr>Dash</h2>
-<p class="desc" data-i18n="saldo">Personal finance for iPhone: end-of-month forecast, bills and savings goals.</p>
-<span class="stack">JavaScript · PWA</span>
-</div>
-</div>
-<img class="lead" src="shots/moneydash.jpg" alt="MoneyDash accounts page on desktop" width="1280" height="800" loading="lazy">
-<div class="strip">
-<img src="shots/moneydash1.jpg" alt="MoneyDash: Saldo" width="600" height="1300" loading="lazy">
-<img src="shots/moneydash2.jpg" alt="MoneyDash: Contas" width="600" height="1300" loading="lazy">
-<img src="shots/moneydash3.jpg" alt="MoneyDash: Painel" width="600" height="1300" loading="lazy">
-<img src="shots/moneydash4.jpg" alt="MoneyDash: Gastos" width="600" height="1300" loading="lazy">
-<img src="shots/moneydash5.jpg" alt="MoneyDash: Movimentos" width="600" height="1300" loading="lazy">
-</div>
-</a>
-<a class="tile big w2 h2 nuvi evo" href="https://evolutionnow.vercel.app/login" style="background:#6C3BFF;color:#FFFFFF">
-<div class="txt">
-<div class="top"><span><span>05 · </span><span data-i18n="catSport">Sports</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">Evolutionnow</h2>
-<p class="desc" data-i18n="evoid">App for tracking player progress—covering sprinting, shooting, passing, and jumping—using specialized equipment.</p>
-<span class="stack">TypeScript · Vercel</span>
-</div>
-</div>
-<img class="lead" src="shots/evoid.webp" alt="Evolutionnow dashboard" width="1280" height="1022" loading="lazy">
-<div class="strip">
-<img src="shots/evoid1.webp" alt="Evolutionnow: Menu" width="600" height="1301" loading="lazy">
-<img src="shots/evoid2.webp" alt="Evolutionnow: Jogadores" width="600" height="1301" loading="lazy">
-<img src="shots/evoid3.webp" alt="Evolutionnow: Plantel em campo" width="600" height="1301" loading="lazy">
-<img src="shots/evoid4.webp" alt="Evolutionnow: Aparência" width="600" height="1301" loading="lazy">
-<img src="shots/evoid5.webp" alt="Evolutionnow: A tua conta" width="600" height="1301" loading="lazy">
-</div>
-</a>
-<a class="tile big w2 h2 nuvi salon" href="https://nevusalon.com" style="background:#A3836B;color:#0A0A0A">
-<div class="txt">
-<div class="top"><span><span>06 · </span><span data-i18n="catBeauty">Beauty</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
-<div class="body">
-<h2 class="name">nevu <span style="color:#FFFFFF">salon.</span></h2>
-<p class="desc" data-i18n="nevusalon">Hair salon website with online booking in about a minute: choose the service, the stylist and the time. Has its own shop.</p>
-<span class="stack">JavaScript · Neon</span>
-</div>
-</div>
-<img class="lead" src="shots/nevusalon.jpg" alt="nevu salon home page on desktop" width="1280" height="800" loading="lazy">
-<div class="strip">
-<img src="shots/nevusalon1.jpg" alt="nevu salon: Início" width="600" height="1300" loading="lazy">
-<img src="shots/nevusalon2.jpg" alt="nevu salon: Serviços e preços" width="600" height="1300" loading="lazy">
-<img src="shots/nevusalon3.jpg" alt="nevu salon: Equipa" width="600" height="1300" loading="lazy">
-<img src="shots/nevusalon4.jpg" alt="nevu salon: Marcação" width="600" height="1300" loading="lazy">
-<img src="shots/nevusalon5.jpg" alt="nevu salon: Loja" width="600" height="1300" loading="lazy">
-</div>
-</a>
-<div class="tile stat w2" style="background:#FFFFFF;color:#0A0A0A">
-<span class="top" data-i18n="stat">Shipped this year</span>
-<span class="num">06</span>
-</div>
-<a id="contact" class="tile cta w4" href="mailto:kiwabaconsulting@gmail.com" style="background:#0A0A0A;color:#FFFFFF">
-<span class="top" style="color:var(--accent)" data-i18n="sayHi">Get in touch with our team.</span>
-<span class="line" data-i18n="cta">You have the idea, we have the solution! Click here.</span>
-<span class="mail">kiwabaconsulting@gmail.com</span>
-</a>
-
-</main>
+<main class="rest">
+<div class="head"><h2 data-t="all">All projects</h2><div class="stat"><span class="num">06</span><span data-t="stat">Shipped this year</span></div></div>
+<ul id="rows">
+<li><a class="row" data-i="0" href="http://www.nuvifit.app" style="--c:#EDE6DA;--t:#0A0A0A"><span class="name">nevufit</span><span class="what">Workout plans, recipes, calorie counter, shopping list, history and progress tracking, Yoga and Pilates.</span><span class="kind">Fitness</span></a></li>
+<li><a class="row" data-i="1" href="https://kimbombo.com" style="--c:#FFC93C;--t:#0A0A0A"><span class="name">Kimbombo</span><span class="what">Car parts marketplace for Angola: search by plate or OEM number, delivered by courier in under 60 minutes in Luanda.</span><span class="kind">Automotive</span></a></li>
+<li><a class="row" data-i="2" href="https://lumiobots.com" style="--c:#7FD1C1;--t:#0A0A0A"><span class="name">Lumio</span><span class="what">Do the accounts feature bots or real people interacting? Find out here!</span><span class="kind">Social media</span></a></li>
+<li><a class="row" data-i="3" href="https://saldo-dashboard.vercel.app/" style="--c:#FF5A1F;--t:#0A0A0A"><span class="name">MoneyDash</span><span class="what">Personal finance for iPhone: end-of-month forecast, bills and savings goals.</span><span class="kind">Finance</span></a></li>
+<li><a class="row" data-i="4" href="https://evolutionnow.vercel.app/login" style="--c:#6C3BFF;--t:#FFFFFF"><span class="name">Evolutionnow</span><span class="what">App for tracking player progress—covering sprinting, shooting, passing, and jumping—using specialized equipment.</span><span class="kind">Sports</span></a></li>
+<li><a class="row" data-i="5" href="https://nevusalon.com" style="--c:#A3836B;--t:#0A0A0A"><span class="name">nevusalon</span><span class="what">Hair salon website with online booking in about a minute: choose the service, the stylist and the time. Has its own shop.</span><span class="kind">Beauty</span></a></li>
+</ul>
+<a id="contact" class="cta" href="mailto:kiwabaconsulting@gmail.com"><span class="hi" data-t="hi">Get in touch with our team.</span><span class="line" data-t="cta">You have the idea, we have the solution! Click here.</span><span class="mail">kiwabaconsulting@gmail.com</span></a>
 <footer>© 2026 KIWABA CONSULTING</footer>
+</main>
 </div>
+<button id="x" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
 <script>
-(function(){
-  var T = {
-    pt: {
-      navContact: 'Contacto', kicker: 'Portefólio 2026',
-      bio: 'Criação de apps e websites. Solucionamos os vossos problemas.',
-      catFit: 'Fitness', catSport: 'Desporto', catFin: 'Finanças', catSocial: 'Redes sociais', catAuto: 'Automóvel', catBeauty: 'Beleza',
-      kimbombo: 'Marketplace de peças auto para Angola: pesquisa por matrícula ou referência OEM e entrega por estafeta em até 60 min em Luanda.',
-      lumio: 'As contas têm bots ou pessoas reais a interagir? Descobre aqui!',
-      more: 'Mais', moreLine: 'Todo o meu código no GitHub',
-      nuvifit: 'Planos de treino, receitas, contador de calorias, lista de compras, histórico e acompanhamento do progresso, Yoga e Pilates.',
-      nevusalon: 'Site de cabeleireiro com marcação online em cerca de um minuto: escolha o serviço, o profissional e a hora. Tem loja própria.',
-      evoid: 'App para acompanhar a evolução dos jogadores (sprint, remate, passe e salto) com equipamento especializado.',
-      saldo: 'Finanças pessoais para iPhone: previsão do fim do mês, despesas fixas e objetivos de poupança.',
-      stat: 'Lançadas este ano', sayHi: 'Entre em contacto com a nossa Equipa.', cta: 'Tens a ideia e nós temos a solução! Clica aqui.',
-      title: 'KIWABA CONSULTING · Portefólio',
-      desc: 'A KIWABA CONSULTING cria apps e websites: nevufit, Evolutionnow, MoneyDash, Lumio, Kimbombo e nevu salon.',
-      toggle: 'Switch to English'
-    },
-    en: { toggle: 'Mudar para português' }
-  };
-  var nodes = document.querySelectorAll('[data-i18n]');
-  nodes.forEach(function(n){ n.setAttribute('data-en', n.textContent); });
-  T.en.title = document.title;
-  var meta = document.querySelector('meta[name="description"]');
-  T.en.desc = meta.getAttribute('content');
-  var btn = document.getElementById('lang');
-  function apply(lang){
-    nodes.forEach(function(n){
-      var k = n.getAttribute('data-i18n');
-      n.textContent = lang === 'pt' ? T.pt[k] : n.getAttribute('data-en');
-    });
-    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
-    document.title = T[lang].title;
-    meta.setAttribute('content', T[lang].desc);
-    btn.setAttribute('aria-label', T[lang].toggle);
-    btn.querySelectorAll('[data-l]').forEach(function(s){
-      s.className = s.getAttribute('data-l') === lang ? 'on' : 'off';
-    });
-    try { localStorage.setItem('lang', lang); } catch (e) {}
+{
+const apps=[
+{"id": "nevufit", "f": "nuvifit", "name": "nevu<i>fit</i>", "plain": "nevufit", "n": 5.4, "c": "#EDE6DA", "t": "#0A0A0A", "s": "#8F7D5E", "cat": ["Fitness", "Fitness"], "tech": "JavaScript · Supabase · PWA", "url": "http://www.nuvifit.app", "d": ["Planos de treino, receitas, contador de calorias, lista de compras, histórico e acompanhamento do progresso, Yoga e Pilates.", "Workout plans, recipes, calorie counter, shopping list, history and progress tracking, Yoga and Pilates."], "g": [["Hoje", "Treinos", "Nutrição", "Progresso", "Perfil"], ["Today", "Workouts", "Nutrition", "Progress", "Profile"]]},
+{"id": "kimbombo", "f": "kimbombo", "name": "Kimbombo", "n": 7, "c": "#FFC93C", "t": "#0A0A0A", "cat": ["Automóvel", "Automotive"], "tech": "Next.js · Supabase", "url": "https://kimbombo.com", "d": ["Marketplace de peças auto para Angola: pesquisa por matrícula ou referência OEM e entrega por estafeta em até 60 min em Luanda.", "Car parts marketplace for Angola: search by plate or OEM number, delivered by courier in under 60 minutes in Luanda."], "g": [["Início", "Entregas", "Estafeta", "Loja", "Ranking"], ["Home", "Deliveries", "Courier", "Shop", "Ranking"]]},
+{"id": "lumio", "f": "lumio", "name": "Lumio", "n": 4.6, "c": "#7FD1C1", "t": "#0A0A0A", "cat": ["Redes sociais", "Social media"], "tech": "Web app", "url": "https://lumiobots.com", "d": ["As contas têm bots ou pessoas reais a interagir? Descobre aqui!", "Do the accounts feature bots or real people interacting? Find out here!"], "g": [["Bot ou pessoa?", "Analisar perfil", "Resultado"], ["Bot or human?", "Analyse a profile", "Result"]]},
+{"id": "moneydash", "f": "moneydash", "name": "MoneyDash", "n": 7.6, "c": "#FF5A1F", "t": "#0A0A0A", "cat": ["Finanças", "Finance"], "tech": "JavaScript · PWA", "url": "https://saldo-dashboard.vercel.app/", "d": ["Finanças pessoais para iPhone: previsão do fim do mês, despesas fixas e objetivos de poupança.", "Personal finance for iPhone: end-of-month forecast, bills and savings goals."], "g": [["Saldo", "Contas", "Painel", "Gastos", "Movimentos"], ["Balance", "Accounts", "Dashboard", "Spending", "Transactions"]]},
+{"id": "evolutionnow", "f": "evoid", "name": "Evolutionnow", "n": 9.2, "c": "#6C3BFF", "t": "#FFFFFF", "cat": ["Desporto", "Sports"], "tech": "TypeScript · Vercel", "url": "https://evolutionnow.vercel.app/login", "d": ["App para acompanhar a evolução dos jogadores (sprint, remate, passe e salto) com equipamento especializado.", "App for tracking player progress—covering sprinting, shooting, passing, and jumping—using specialized equipment."], "g": [["Menu", "Jogadores", "Plantel em campo", "Aparência", "A tua conta"], ["Menu", "Players", "Squad on the pitch", "Appearance", "Your account"]]},
+{"id": "nevusalon", "f": "nevusalon", "name": "nevu<i>salon.</i>", "plain": "nevusalon", "n": 7.6, "c": "#A3836B", "t": "#0A0A0A", "s": "#FFFFFF", "cat": ["Beleza", "Beauty"], "tech": "JavaScript · Neon", "url": "https://nevusalon.com", "d": ["Site de cabeleireiro com marcação online em cerca de um minuto: escolha o serviço, o profissional e a hora. Tem loja própria.", "Hair salon website with online booking in about a minute: choose the service, the stylist and the time. Has its own shop."], "g": [["Início", "Serviços e preços", "Equipa", "Marcação", "Loja"], ["Home", "Services and prices", "Team", "Booking", "Shop"]]}];
+const T={"contact": ["Contacto", "Contact"], "kicker": ["Portefólio 2026", "Portfolio 2026"], "bio": ["Criação de apps e websites. Solucionamos os vossos problemas.", "App and website development. We solve your problems."], "all": ["Todos os projetos", "All projects"], "stat": ["Lançadas este ano", "Shipped this year"], "hi": ["Entre em contacto com a nossa Equipa.", "Get in touch with our team."], "cta": ["Tens a ideia e nós temos a solução! Clica aqui.", "You have the idea, we have the solution! Click here."]},U={"title": ["KIWABA CONSULTING · Portefólio", "KIWABA CONSULTING · Portfolio"], "desc": ["A KIWABA CONSULTING cria apps e websites: nevufit, Evolutionnow, MoneyDash, Lumio, Kimbombo e nevusalon.", "KIWABA CONSULTING builds apps and websites: nevufit, Evolutionnow, MoneyDash, Lumio, Kimbombo and nevusalon."], "toggle": ["Switch to English", "Mudar para português"], "see": ["Ver", "View"], "open": ["Abrir", "Open"], "prev": ["Projeto anterior", "Previous project"], "next": ["Projeto seguinte", "Next project"], "shut": ["Fechar projeto", "Close project"], "desk": ["no computador", "on desktop"]};
+const $=s=>document.querySelector(s),cv=$('#gl'),site=$('#site'),stage=$('.stage'),opener=$('#open'),closeBtn=$('#x'),root=document.documentElement;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=apps.length,PI=Math.PI,mod=i=>(i%N+N)%N,label=a=>a.plain||a.name;
+const pic=f=>`shots/${f}.${/^(evoid|lumio|nuvifit\d)/.test(f)?'webp':'jpg'}`;
+const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p,sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const quadOut=p=>1-(1-p)**2,expoOut=p=>p>=1?1:1-2**(-10*p),cubicInOut=p=>p<.5?4*p**3:1-(2-2*p)**3/2,sineInOut=p=>(1-Math.cos(PI*p))/2;
+const store=(k,v)=>{try{return v?localStorage.setItem(k,v):localStorage.getItem(k)}catch(e){}};
+let L=(store('lang')||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'))==='pt'?0:1;
+
+/* Medidas em píxeis; z=0 coincide com o ecrã. "off" é quanto a página estava descida ao abrir um projeto. */
+const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+if(!gl)root.classList.add('flat');
+const wideView=matchMedia('(min-width:701px) and (min-aspect-ratio:1/1)');
+let W,H,G=1,big,cx,cy,cw,ch,focal,sheet,off=0;
+const size=()=>{
+  W=cv.clientWidth;H=cv.clientHeight;big=wideView.matches;const h=stage.clientHeight;
+  const top=big?84:$('.lead').getBoundingClientRect().bottom-stage.getBoundingClientRect().top+14,room=h-top-(big?104:92);
+  if(big){ch=Math.min(room*.9,W*.5/1.55);cw=ch*1.55;cx=W*.69}else{ch=Math.min(room,W*1.1);cw=ch*.69;cx=W/2}
+  cy=top+room/2;focal=Math.max(W,H)*1.1;
+  const m=big?36:14;sheet={x:W/2,y:innerHeight/2,w:W-2*m,h:innerHeight-28};
+  const g=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*g)||cv.height!==Math.round(H*g)){cv.width=Math.round(W*g);cv.height=Math.round(H*g)}G=g;
+};
+
+/* A onda: T vai de 0 (imagem X) a 1 (imagem Y); J é o ponto onde nasce. */
+const WAVE=`uniform vec2 Z,J;uniform float T;
+vec4 wave(vec2 p){vec2 r=(p-J)*Z;float d=length(r)/length(max(J,1.-J)*Z);float q=atan(r.y,r.x);d*=1.+.03*sin(q*3.+T*5.)+.02*sin(q*5.-T*4.);
+float s=(d-T*1.75+.4)/.36,e=exp(-s*s*1.5)*smoothstep(0.,.14,T)*smoothstep(1.,.84,T);return vec4(r/(length(r)+1.),s,e);}`;
+const VS=`#version 300 es
+precision highp float;in vec2 p;uniform vec2 V;uniform vec3 O;uniform mat3 N;uniform float F,M;out vec2 uv;out float py;
+${WAVE}
+void main(){vec3 k=vec3((p-.5)*Z,0.);uv=p;vec4 q=wave(p);k.z=sin(q.z*6.)*q.w*Z.y*.085;k.xy+=q.xy*cos(q.z*6.)*q.w*Z.x*.045;
+vec3 w=N*k+O;py=w.y;if(M>0.)w.y=2.*M-w.y;gl_Position=vec4(w.x*2./V.x*F,-w.y*2./V.y*F,0.,F-w.z);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 uv;in float py;uniform sampler2D X,Y;uniform vec3 C,E;uniform float r,a,g,g2,A,L,M;out vec4 o;
+${WAVE}
+vec3 pick(sampler2D s,vec2 t,vec3 c,float k){float R=Z.x/Z.y;t.y=t.y*A/R;if(R<A*.995)k*=1.-smoothstep(.86,1.,t.y);return mix(c,texture(s,t).rgb,k);}
+void main(){vec2 t=uv,d=abs((uv-.5)*Z)-Z*.5+r;float q=length(max(d,0.))+min(max(d.x,d.y),0.)-r,m=1.-smoothstep(-.7,.7,q/max(fwidth(q),.0001));
+vec4 w=wave(uv);float s=w.z*6.;t+=w.xy*cos(s)*w.w*.07;vec3 c=mix(pick(X,t,C,g),pick(Y,t,E,g2),smoothstep(.16,-.16,w.z));
+c*=1.-.38*w.w*max(0.,-sin(s-.7));c+=w.w*(.12*max(0.,sin(s-.7))+.34*pow(max(0.,sin(s-.7)),9.));
+c*=L;float al=a*m;if(M>0.)al*=.28*smoothstep(M-Z.y*.75,M,py)*step(py,M);o=vec4(c*al,al);}`;
+const FV=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p*2.-1.,0.,1.);}`;
+// Chão: cada píxel é projetado num plano horizontal por baixo dos cartões.
+const FF=`#version 300 es
+precision highp float;uniform vec2 V;uniform float F,Y,O,a,G,L;uniform vec3 C;out vec4 o;
+void main(){vec2 s=vec2(gl_FragCoord.x/G-V.x*.5,V.y*.5-gl_FragCoord.y/G);if(s.y<2.)discard;
+float t=Y/s.y,z=F*(1.-t);vec2 q=vec2(s.x*t+O,z)/L,w=fwidth(q);vec2 d=abs(fract(q-.5)-.5)/w;
+float l=1.-min(min(d.x,d.y),1.);l*=1.-smoothstep(.35,.9,max(w.x,w.y));
+float f=exp(-max(0.,-z)/(F*1.1))*smoothstep(1.,.35,abs(s.x)/(V.x*.62))*smoothstep(2.,40.,s.y);
+float al=l*f*a;o=vec4(C*al,al);}`;
+let prog,floorProg,water,quad;const tex=[];
+const make=(v,f)=>{
+  const p=gl.createProgram();
+  for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);
+  const u={};for(let k=0;k<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);k++){const n=gl.getActiveUniform(p,k).name;u[n]=gl.getUniformLocation(p,n)}
+  return {p,u};
+};
+const mesh=(nx,ny)=>{
+  const v=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const [a,b] of [[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]])v.push((i+a)/nx,(j+b)/ny);
+  const o=gl.createVertexArray();gl.bindVertexArray(o);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);return [o,v.length/2];
+};
+const setup=()=>{prog=make(VS,FS);floorProg=make(FV,FF);water=mesh(56,64);quad=mesh(1,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)};
+/* Cada cartão é pintado numa imagem: cor, categoria, nome e ecrã da app. */
+const pics=[];
+const load=src=>new Promise(d=>{const m=new Image();m.onload=()=>d(m);m.onerror=()=>d(null);src?m.src=src:d(null)});
+function paint(i){
+  const a=apps[i],k=Math.min(1100/cw,Math.max(2,G*1.25)),c=document.createElement('canvas'),x=c.getContext('2d');
+  c.width=Math.round(cw*k);c.height=Math.round(ch*k);x.scale(k,k);
+  x.fillStyle=a.c;x.fillRect(0,0,cw,ch);x.textBaseline='top';
+  const pad=big?24:20;x.fillStyle=a.t;x.font="700 14px 'Plus Jakarta Sans',sans-serif";x.fillText(a.cat[L],pad,pad);
+  const bits=a.name.split(/<\/?i>/),wide=f=>{x.font=`800 ${f}px Unbounded,sans-serif`;return [...bits.join('')].reduce((s,l)=>s+x.measureText(l).width-.04*f,0)};
+  let f=big?46:44;f=Math.min(f,f*(cw-2*pad)/wide(f));wide(f);
+  let q=pad;const ty=pad+30;bits.forEach((b,n)=>{x.fillStyle=n%2?a.s:a.t;for(const l of b){x.fillText(l,q,ty);q+=x.measureText(l).width-.04*f}});
+  const m=pics[i],top=ty+f*1.12+(big?12:14);
+  if(m){
+    const iw=big?cw-2*pad:cw*.74,ih=ch-top,sw=m.width,sh=Math.min(m.height,sw*ih/iw),ix=(cw-iw)/2;
+    x.shadowColor='#0a0a0a80';x.shadowBlur=24*k;x.shadowOffsetY=8*k;x.beginPath();x.moveTo(ix,ch+40);x.arcTo(ix,top,ix+iw,top,16);x.arcTo(ix+iw,top,ix+iw,ch+40,16);x.lineTo(ix+iw,ch+40);x.closePath();x.fillStyle=a.c;x.fill();
+    x.shadowColor='transparent';x.clip();x.drawImage(m,0,0,sw,sh,ix,top,iw,sh*iw/sw);
   }
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var lang = saved || ((navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
-  apply(lang);
-  btn.addEventListener('click', function(){ lang = lang === 'pt' ? 'en' : 'pt'; apply(lang); });
+  tex[i]??=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+}
+const paintAll=()=>gl&&apps.forEach((_,i)=>paint(i));
+
+/* Um cartão: app, tamanho, posição do centro e rotações. */
+const card=(i,o)=>({i:mod(i),w:cw,h:ch,x:cx,y:cy-off,rx:0,ry:0,rz:0,r:big?24:20,a:1,g:1,g2:0,T:0,org:[0,0],...o});
+const full=(i,o)=>card(i,{w:sheet.w,h:sheet.h,x:sheet.x,y:sheet.y,g:0,r:18,...o});
+const grow=(q,p)=>({...q,w:lerp(q.w,sheet.w,p),h:lerp(q.h,sheet.h,p),x:lerp(q.x,sheet.x,p),y:lerp(q.y,sheet.y,p),r:lerp(q.r,18,p)});
+const place3=q=>{
+  const [a,b,c]=[q.rx,q.ry,q.rz],[A,B,C,s,t,u]=[Math.cos(a),Math.cos(b),Math.cos(c),Math.sin(a),Math.sin(b),Math.sin(c)];
+  // Colunas de Rx·Ry·Rz
+  const m=[B*C,A*u+s*t*C,s*u-A*t*C,-B*u,A*C-s*t*u,s*C+A*t*u,t,-s*B,A*B];
+  q.m=m;q.o=[q.x-W/2,q.y-H/2,0];
+  q.pts=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([x,y])=>{x*=q.w;y*=q.h;const z=m[2]*x+m[5]*y+q.o[2],k=focal/Math.max(1,focal-z);return[(m[0]*x+m[3]*y+q.o[0])*k+W/2,(m[1]*x+m[4]*y+q.o[1])*k+H/2]});
+  return q;
+};
+const wrap=(d,lo)=>{d=(d-lo)%N;return(d<0?d+N:d)+lo};
+const tilt=()=>big?-.2:.16;
+const scenes={
+  home(){const n=Math.floor(pos+1e-3),f=clamp(pos-n);return card(n,{j:mod(n+1),T:f<1e-3?0:f,org:[1,.7],g2:1,ry:tilt()*(1-.6*Math.sin(PI*f)),rx:.05})},
+  open(){return{...grow(card(cur,{T:p1,org:tapAt}),cubicInOut(p1)),ry:tilt()*(1-p1),rx:.05*(1-p1)}},
+  page(){return full(cur)},
+  swap(){return full(cur,{j:to,T:p1,org:[dir>0?1:0,.6],g2:sm(Math.sin(PI*p1)*1.6)*.999})}
+};
+
+/* Estado: na coleção, a abrir ou fechar, numa página ou a trocar de página. */
+let phase='home',pos=0,goal=0,vel=0,held=false,cur=-1,want=-1,to=0,dir=1,p1=0,enter=0,tapAt=[.5,.5],busy=false,ready=false,page=null,pushed=false;
+const near=()=>mod(Math.round(pos));
+function draw(){
+  if(!gl||!prog||!tex[N-1])return;
+  const home=phase==='home'?enter:phase==='open'?1-clamp(p1*1.6):0,floor=cy-off+ch*.5+(big?22:14)-H/2;
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  if(home>0&&floor>0){
+    gl.useProgram(floorProg.p);gl.bindVertexArray(quad[0]);const u=floorProg.u;
+    gl.uniform2f(u.V,W,H);gl.uniform1f(u.F,focal);gl.uniform1f(u.Y,floor);gl.uniform1f(u.O,pos*cw);gl.uniform1f(u.G,cv.height/H);gl.uniform1f(u.L,big?110:70);
+    gl.uniform1f(u.a,home*.42);gl.uniform3f(u.C,.8,.8,.8);gl.drawArrays(gl.TRIANGLES,0,6);
+  }
+  const q=place3(scenes[phase]()),j=q.j??q.i,u=prog.u;
+  gl.useProgram(prog.p);gl.bindVertexArray(water[0]);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[j]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[q.i]);
+  gl.uniform2f(u.V,W,H);gl.uniform1f(u.F,focal);gl.uniform1f(u.A,cw/ch);gl.uniform1i(u.X,0);gl.uniform1i(u.Y,1);
+  gl.uniform2f(u.Z,q.w,q.h);gl.uniform3fv(u.O,q.o);gl.uniformMatrix3fv(u.N,false,q.m);gl.uniform1f(u.T,q.T);gl.uniform2fv(u.J,q.org);
+  gl.uniform1f(u.r,q.r);gl.uniform1f(u.g,q.g);gl.uniform1f(u.g2,q.g2);gl.uniform1f(u.L,.5+.5*Math.pow(clamp(Math.abs(q.m[8])),.8));
+  gl.uniform3fv(u.C,rgb(apps[q.i].c));gl.uniform3fv(u.E,rgb(apps[j].c));
+  const show=phase==='home'?enter:1;
+  if(home>0&&floor>0){gl.uniform1f(u.M,floor);gl.uniform1f(u.a,home);gl.drawArrays(gl.TRIANGLES,0,water[1])}
+  gl.uniform1f(u.M,0);gl.uniform1f(u.a,show);gl.drawArrays(gl.TRIANGLES,0,water[1]);
+}
+
+/* Relógio único: mola, transições e desenho no mesmo fotograma. */
+const live=new Set();let last=0,raf=0;
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const tick=now=>{
+  const dt=Math.min((now-last)/1000,.05);last=now;raf=0;
+  for(const t of [...live]){t.t+=dt;const p=clamp((t.t-t.at)/t.dur);if(t.t>=t.at)t.fn(t.ease(p));if(p>=1){live.delete(t);t.done()}}
+  if(rm){pos=goal;vel=0}else for(let k=0;k<5;k++){const h=dt/5;if(held){const v=(goal-pos)*22;pos+=v*h;vel=v}else{vel+=(30*(goal-pos)-10.5*vel)*h;pos+=vel*h}}
+  if(!held&&Math.abs(goal-pos)<.0008&&Math.abs(vel)<.004){pos=goal;vel=0}
+  caption();draw();if(live.size||held||pos!==goal||vel)wake();
+};
+const tween=(dur,ease,fn,at=0)=>new Promise(done=>{if(rm){fn(1);wake();return done()}fn(0);live.add({dur,ease,fn,at,t:0,done});wake()});
+const turn=d=>{if(cur<0&&!busy){goal=Math.round(goal)+d;wake()}};
+const bring=i=>{goal=Math.round(goal);goal+=wrap(i-goal,-2)};
+const settle=()=>{bring(cur);pos=goal;vel=0};
+let shown='';
+const caption=()=>{const s=`${U.see[L]} ${label(apps[near()])}`;if(s!==shown)opener.textContent=shown=s};
+
+/* Língua: troca os textos da página e volta a pintar os cartões. */
+function speak(){
+  root.lang=L?'en':'pt-PT';document.title=U.title[L];$('meta[name=description]').content=U.desc[L];
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][L]);
+  document.querySelectorAll('.row').forEach((e,i)=>{e.querySelector('.what').textContent=apps[i].d[L];e.querySelector('.kind').textContent=apps[i].cat[L]});
+  [['#lang','toggle'],['#back','prev'],['#fwd','next'],['#x','shut']].forEach(([s,k])=>$(s).setAttribute('aria-label',U[k][L]));
+  [...$('#lang').children].forEach((e,i)=>{if(i!==1)e.className=(i===0)===(L===0)?'on':'off'});caption();
+}
+$('#lang').onclick=()=>{L=1-L;store('lang',L?'en':'pt');speak();size();if(ready)paintAll();wake()};
+
+/* Página de cada projeto. */
+function build(i){
+  const a=apps[i],p=document.createElement('article'),nm=label(a);
+  p.className='sheet';p.style.cssText=`--c:${a.c};--t:${a.t};--s:${a.s||a.t};--n:${a.n}`;p.setAttribute('aria-label',nm);p.tabIndex=-1;
+  p.innerHTML=`<div class="cols"><div class="text"><span class="mask"><span class="cat">${a.cat[L]}</span></span><h2 class="mask"><span class="name">${a.name}</span></h2><p></p>
+<div class="pills"><a class="pill" href="${a.url}" target="_blank" rel="noopener">${U.open[L]} ${nm}</a><span class="pill tech">${a.tech}</span></div></div>
+<div class="stack"><img class="shot" draggable="false" src="${pic(a.f)}" alt="${nm} ${U.desk[L]}">${a.g[L].map((t,k)=>`<figure><img draggable="false" src="${pic(a.f+(k+1))}" alt="${nm}: ${t}"><figcaption>${t}</figcaption></figure>`).join('')}</div></div>`;
+  place(p);document.body.append(p);lines(p.querySelector('p'),a.d[L]);return p;
+}
+const place=p=>{Object.assign(p.style,{left:sheet.x-sheet.w/2+'px',top:sheet.y-sheet.h/2+'px',width:sheet.w+'px',height:sheet.h+'px'});closeBtn.style.left=sheet.x+sheet.w/2-60+'px';closeBtn.style.top=(big?sheet.y-sheet.h/2+14:sheet.y+sheet.h/2-60)+'px'};
+// Parte o texto em linhas, para cada uma subir de trás da sua máscara.
+function lines(el,text){
+  el.innerHTML=text.match(/[^ —]+[ —]*/g).map(w=>`<span>${w}</span>`).join('');
+  const rows=[];let y=null;
+  for(const w of el.children){if(w.offsetTop!==y){rows.push([]);y=w.offsetTop}rows[rows.length-1].push(w.textContent)}
+  el.innerHTML=rows.map(r=>`<span class="mask"><span>${r.join('')} </span></span>`).join('');
+}
+const rise=(els,o)=>Promise.all([...els].map((e,k)=>tween(o.dur,expoOut,p=>e.style.transform=p<1?`translateY(${(1-p)*112}%)`:'',o.at+k*o.step)));
+const reveal=(p,at)=>{
+  rise(p.querySelectorAll('.text .mask>*'),{at,dur:.9,step:.06});
+  p.querySelectorAll('.pill').forEach((e,k)=>tween(.7,expoOut,v=>e.style.transform=v<1?`scale(${v})`:'',at+.2+k*.07));
+  [...p.querySelector('.stack').children].forEach((e,k)=>tween(1,expoOut,v=>{e.style.transform=v<1?`translateY(${(1-v)*90}px)`:'';e.style.opacity=v},at+.05+Math.min(k,3)*.08));
+};
+
+async function open(i){
+  busy=true;cur=i;settle();off=scrollY;size();phase='open';p1=0;site.inert=true;root.classList.add('locked');
+  page=build(cur);closeBtn.hidden=false;reveal(page,.8);
+  tween(.25,quadOut,p=>site.style.opacity=1-p);tween(.5,expoOut,v=>closeBtn.style.transform=`scale(${v})`,1);
+  await tween(1.3,sineInOut,p=>p1=p);
+  site.style.visibility='hidden';phase='page';page.focus({preventScroll:true});
+}
+async function close(){
+  busy=true;const old=page;page=null;
+  await tween(.2,quadOut,p=>{old.style.opacity=1-p;closeBtn.style.transform=`scale(${1-p})`});old.remove();closeBtn.hidden=true;
+  settle();tapAt=[.5,.5];phase='open';p1=1;site.style.visibility='';
+  tween(.4,quadOut,p=>site.style.opacity=p,.7);
+  await tween(1.17,sineInOut,p=>p1=1-p);
+  phase='home';cur=-1;off=0;root.classList.remove('locked');site.inert=false;site.style.opacity='';opener.focus({preventScroll:true});
+}
+// Trocar de projeto sem sair da página; "from" é o ponto onde o dedo largou.
+async function swap(i,d,from=0){
+  busy=true;const old=page;dir=d;to=i;phase='swap';old.inert=true;
+  const o0=old.style.opacity===''?1:+old.style.opacity;tween(.18,quadOut,p=>old.style.opacity=o0*(1-p));
+  page=build(to);const t=1.2*(1-from*.5);reveal(page,t*.6);
+  await tween(t,from?quadOut:sineInOut,p=>p1=lerp(from,1,p));
+  old.remove();cur=to;phase='page';settle();page.focus({preventScroll:true});
+}
+
+/* "want" é o projeto pedido (-1 é a coleção). O endereço guarda-o, para partilhar e para o botão de voltar. */
+async function go(d,from){
+  if(!ready||busy)return;
+  while(want!==cur){
+    const i=want;
+    if(i<0)await close();else if(cur<0)await open(i);else await swap(i,d||(wrap(i-cur,-2)<0?-1:1),from);
+    d=from=0;busy=false;wake();
+  }
+}
+const url=(h,add)=>{try{history[add?'pushState':'replaceState'](null,'',h||location.pathname+location.search)}catch(e){}};
+const ask=(i,d,from)=>{const add=want<0;want=i;url('#'+apps[i].id,add);if(add)pushed=true;return go(d,from)};
+const leave=()=>{if(want<0)return;want=-1;if(pushed){pushed=false;try{history.back()}catch(e){}}else url('');go()};
+const fromUrl=()=>apps.findIndex(a=>a.id===location.hash.slice(1));
+addEventListener('popstate',()=>{const i=fromUrl();if(i===want)return;want=i;pushed=i>=0;go()});
+closeBtn.onclick=leave;$('#back').onclick=()=>turn(-1);$('#fwd').onclick=()=>turn(1);
+opener.onclick=()=>{if(!busy){tapAt=[.5,.5];ask(mod(Math.round(goal)))}};
+// Na lista, a página sobe até ao cartão e só depois abre o projeto.
+document.querySelectorAll('.row').forEach((e,i)=>e.onclick=async v=>{
+  if(v.metaKey||v.ctrlKey||v.shiftKey||!ready)return;v.preventDefault();if(busy||want>=0)return;
+  tapAt=[.5,.5];bring(i);wake();
+  if(gl&&scrollY>4){scrollTo({top:0});for(let k=0;k<30&&scrollY>4;k++)await new Promise(r=>setTimeout(r,40))}
+  if(want<0)ask(i);
+});
+
+/* Coleção: arrastar para o lado e tocar. Para cima e para baixo, a página desliza normalmente. */
+let grab=null;
+const inside=(q,x,y)=>{let s=0;return q.pts.every((a,k)=>{const b=q.pts[(k+1)%4],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);s=s||Math.sign(c);return Math.sign(c)===s||!c})};
+cv.onpointerdown=e=>{if(busy||cur>=0||!ready)return;cv.setPointerCapture(e.pointerId);cv.classList.add('held');grab={x:e.clientX,y:e.clientY,g:pos,far:0,t:e.timeStamp,last:0,v:0};goal=pos;held=true;wake()};
+cv.onpointermove=e=>{
+  if(!grab)return;const d=-(e.clientX-grab.x)/(big?W*.42:W)*1.1;
+  grab.far=Math.max(grab.far,Math.hypot(e.clientX-grab.x,e.clientY-grab.y));const dt=e.timeStamp-grab.t;
+  if(dt>0){grab.v=.6*(d-grab.last)/dt+.4*grab.v;grab.last=d;grab.t=e.timeStamp}goal=grab.g+d;wake();
+};
+cv.onpointerup=cv.onpointercancel=e=>{
+  if(!grab)return;const q=grab;grab=null;held=false;cv.classList.remove('held');wake();
+  if(e.type==='pointercancel'){goal=Math.round(q.g);return}
+  if(q.far<8){
+    goal=Math.round(q.g);const h=place3(scenes.home()),y=e.clientY+scrollY;
+    if(!inside(h,e.clientX,y))return;
+    const [a,b,,d]=h.pts;tapAt=[clamp((e.clientX-a[0])/(b[0]-a[0])),clamp((y-a[1])/(d[1]-a[1]))];ask(mod(goal));return;
+  }
+  const v=e.timeStamp-q.t<80?q.v*1000:0,n=Math.round(q.g);goal=clamp(Math.round(goal+v*.22),n-2,n+2);vel=clamp(v,-6,6);
+};
+let rest=0;
+cv.addEventListener('wheel',e=>{if(cur>=0||busy||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();goal+=e.deltaX/600;wake();clearTimeout(rest);rest=setTimeout(()=>{goal=Math.round(goal);wake()},160)},{passive:false});
+
+/* Página: arrastar para o lado leva ao projeto seguinte, com a onda presa ao dedo. */
+let pull=null,moved=false;
+addEventListener('pointerdown',e=>{moved=false;pull=!busy&&page?.contains(e.target)?{x:e.clientX,y:e.clientY,t:e.timeStamp,on:false,p:0}:null});
+addEventListener('pointermove',e=>{
+  if(!pull||busy)return;const dx=e.clientX-pull.x,dy=e.clientY-pull.y;
+  if(!pull.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;pull.on=moved=true}
+  dir=dx<0?1:-1;to=mod(cur+dir);phase='swap';pull.p=p1=clamp(Math.abs(dx)/W*.75,0,.9);page.style.opacity=clamp(1-p1*5);wake();
+});
+const end=e=>{
+  const s=pull;pull=null;if(!s?.on||busy)return;const v=Math.abs(e.clientX-s.x)/(e.timeStamp-s.t);
+  if(e.type==='pointerup'&&(s.p>.22||v>.5))return ask(to,dir,s.p);
+  busy=true;tween(.35,quadOut,k=>{p1=s.p*(1-k);page.style.opacity=clamp(1-p1*5)}).then(()=>{phase='page';page.style.opacity='';busy=false;wake();go()});
+};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(e.key==='Escape'&&!busy)leave();if(d&&!busy){if(cur<0)turn(d);else ask(mod(cur+d),d)}});
+
+const pictures=()=>Promise.all(apps.map(async(a,i)=>{const f=a.f+(big?'':1);pics[i]=await load(pic(f))}));
+addEventListener('resize',()=>{
+  const w=cw,h=ch,v=W,b=big;size();
+  if(ready&&(b!==big||Math.abs(w-cw)>2||Math.abs(h-ch)>2))(b!==big?pictures():Promise.resolve()).then(()=>{paintAll();wake()});
+  if(page){place(page);if(v!==W)lines(page.querySelector('p'),apps[phase==='swap'?to:cur].d[L])}wake();
+});
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+cv.addEventListener('webglcontextrestored',()=>{tex.length=0;setup();paintAll();wake()});
+(async()=>{
+  speak();size();if(gl)setup();
+  const fonts=Promise.all([document.fonts.load('800 40px Unbounded'),document.fonts.load("700 14px 'Plus Jakarta Sans'")]).catch(()=>{});
+  await Promise.all([gl&&pictures(),Promise.race([fonts,new Promise(r=>setTimeout(r,3000))])]);
+  size();paintAll();ready=true;want=fromUrl();
+  if(want>=0){goal=pos=want;enter=1;wake();return go()}
+  if(!rm)pos=goal-1;tween(1,expoOut,p=>enter=p);
 })();
+}
 </script>
 </body>
 </html>
